@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Reflection of Light | Virtual Lab</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+body {
+    background: #f4f3ff;
+    font-family: Arial, sans-serif;
+}
+
+.lab {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.heading h1 {
+    color: #5145cd;
+    font-size: 36px;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #0001;
+    margin-bottom: 25px;
+}
+
+.simulation {
+    background: #111b35;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+svg {
+    width: 100%;
+    display: block;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #6255df;
+}
+
+.value {
+    color: #5145cd;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+button {
+    background: #6255df;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #4135b5;
+}
+
+.result {
+    background: #eeedff;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.details {
+    line-height: 1.8;
+}
+
+@media(max-width:700px) {
+    .controls {
+        grid-template-columns: 1fr;
+    }
+
+    .heading h1 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="lab">
+
+    <div class="heading">
+        <h1>Reflection of Light</h1>
+        <p>Discover how light reflects from a plane mirror.</p>
+    </div>
+
+    <div class="panel">
+
+        <h2>🔬 Virtual Light Experiment</h2>
+
+        <div class="simulation">
+
+            <svg id="lightSimulation" viewBox="0 0 700 420">
+
+                <defs>
+                    <marker id="arrow" markerWidth="8" markerHeight="8"
+                    refX="6" refY="3" orient="auto">
+                        <path d="M0,0 L0,6 L6,3 Z" fill="#ffd54f"/>
+                    </marker>
+                </defs>
+
+                <line x1="350" y1="40" x2="350" y2="380"
+                stroke="#ffffff" stroke-dasharray="7,7"
+                stroke-width="2"/>
+
+                <line x1="80" y1="210" x2="620" y2="210"
+                stroke="#b0bec5" stroke-width="5"/>
+
+                <text x="365" y="55" fill="white" font-size="14">
+                    Normal
+                </text>
+
+                <text x="550" y="235" fill="white" font-size="15">
+                    Mirror
+                </text>
+
+                <line id="incidentRay"
+                x1="350" y1="210" x2="180" y2="80"
+                stroke="#ffd54f" stroke-width="4"
+                marker-end="url(#arrow)"/>
+
+                <line id="reflectedRay"
+                x1="350" y1="210" x2="520" y2="80"
+                stroke="#00e5ff" stroke-width="4"
+                marker-end="url(#arrow)"/>
+
+                <circle cx="350" cy="210" r="7" fill="white"/>
+
+                <text x="100" y="55" fill="#ffd54f"
+                font-size="16">Incident Ray</text>
+
+                <text x="480" y="55" fill="#00e5ff"
+                font-size="16">Reflected Ray</text>
+
+                <path id="angleArc1" fill="none"
+                stroke="#ffd54f" stroke-width="2"/>
+
+                <path id="angleArc2" fill="none"
+                stroke="#00e5ff" stroke-width="2"/>
+
+            </svg>
+
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>🎛️ Experiment Controls</h2>
+
+        <div class="controls">
+
+            <div>
+                <label>Angle of Incidence</label>
+
+                <input type="range" id="angle"
+                min="0" max="80" value="30">
+
+                <p class="value">
+                    <span id="angleValue">30</span>°
+                </p>
+            </div>
+
+            <div>
+                <label>Angle of Reflection</label>
+
+                <p class="value">
+                    <span id="reflectionValue">30</span>°
+                </p>
+
+                <p>Automatically calculated</p>
+            </div>
+
+        </div>
+
+        <button onclick="resetExperiment()">↻ Reset Experiment</button>
+
+        <div class="result">
+
+            <h3>📊 Observation</h3>
+
+            <p id="observation">
+                The angle of incidence equals the angle of reflection.
+            </p>
+
+            <h3>Law of Reflection</h3>
+
+            <h2>∠i = ∠r</h2>
+
+        </div>
+
+    </div>
+
+    <div class="panel details">
+
+        <h2>📘 Experiment Details</h2>
+
+        <h3>Aim</h3>
+        <p>To study the reflection of light using a plane mirror.</p>
+
+        <h3>Required Materials</h3>
+        <p>Plane mirror, light source, ray box and protractor (virtual simulation).</p>
+
+        <h3>Procedure</h3>
+
+        <ol>
+            <li>Observe the virtual mirror.</li>
+            <li>Adjust the angle of incidence.</li>
+            <li>Observe the direction of the reflected ray.</li>
+            <li>Compare both angles.</li>
+        </ol>
+
+        <h3>Observation</h3>
+        <p id="finalObservation">
+            Both angles are equal.
+        </p>
+
+        <h3>Result</h3>
+        <p>The angle of incidence is equal to the angle of reflection.</p>
+
+        <h3>Conclusion</h3>
+        <p>Light follows the law of reflection when it strikes a plane mirror.</p>
+
+    </div>
+
+</div>
+
+<script>
+
+const angle = document.getElementById("angle");
+
+function updateExperiment() {
+
+    let a = Number(angle.value);
+
+    document.getElementById("angleValue").textContent = a;
+
+    document.getElementById("reflectionValue").textContent = a;
+
+    const length = 200;
+
+    // Incident ray
+    const incidentX = 350 - length * Math.sin(a * Math.PI / 180);
+    const incidentY = 210 - length * Math.cos(a * Math.PI / 180);
+
+    // Reflected ray
+    const reflectedX = 350 + length * Math.sin(a * Math.PI / 180);
+    const reflectedY = 210 - length * Math.cos(a * Math.PI / 180);
+
+    document.getElementById("incidentRay").setAttribute("x2", incidentX);
+    document.getElementById("incidentRay").setAttribute("y2", incidentY);
+
+    document.getElementById("reflectedRay").setAttribute("x2", reflectedX);
+    document.getElementById("reflectedRay").setAttribute("y2", reflectedY);
+
+    document.getElementById("observation").textContent =
+        "Angle of incidence = " + a +
+        "°. Angle of reflection = " + a +
+        "°. Both angles are equal.";
+
+    document.getElementById("finalObservation").textContent =
+        "The incident angle is " + a +
+        "° and the reflected angle is " + a +
+        "°. Hence, the law of reflection is verified.";
+
+}
+
+function resetExperiment() {
+    angle.value = 30;
+    updateExperiment();
+}
+
+angle.addEventListener("input", updateExperiment);
+
+updateExperiment();
+
+</script>
+
+</body>
+</html>

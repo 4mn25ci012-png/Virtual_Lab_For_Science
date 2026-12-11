@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ohm's Law - Virtual Lab</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .experiment {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 25px;
+        }
+
+        .experiment-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .experiment-header h1 {
+            font-size: 38px;
+            color: #5145cd;
+        }
+
+        .experiment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .lab-panel {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px #0001;
+        }
+
+        .control-group {
+            margin: 25px 0;
+        }
+
+        .control-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: #6255df;
+            cursor: pointer;
+        }
+
+        .value {
+            color: #6255df;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .result-box {
+            background: #eeedff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+        .result-box h2 {
+            color: #5145cd;
+            margin-bottom: 10px;
+        }
+
+        .circuit {
+            margin: 35px 0;
+            height: 220px;
+            position: relative;
+            border: 2px dashed #c8c4ff;
+            border-radius: 15px;
+            background: #f9f8ff;
+        }
+
+        .battery {
+            position: absolute;
+            left: 8%;
+            top: 85px;
+            font-size: 40px;
+        }
+
+        .resistor {
+            position: absolute;
+            right: 8%;
+            top: 85px;
+            font-size: 35px;
+        }
+
+        .wire {
+            position: absolute;
+            background: #5145cd;
+        }
+
+        .wire.top {
+            top: 55px;
+            left: 18%;
+            width: 62%;
+            height: 4px;
+        }
+
+        .wire.bottom {
+            bottom: 55px;
+            left: 18%;
+            width: 62%;
+            height: 4px;
+        }
+
+        .wire.left {
+            top: 55px;
+            left: 18%;
+            width: 4px;
+            height: 110px;
+        }
+
+        .wire.right {
+            top: 55px;
+            right: 18%;
+            width: 4px;
+            height: 110px;
+        }
+
+        .electron {
+            position: absolute;
+            top: 45px;
+            left: 20%;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: #ff9800;
+            animation: flow 3s linear infinite;
+        }
+
+        @keyframes flow {
+            0% { left: 20%; top: 45px; }
+            25% { left: 78%; top: 45px; }
+            50% { left: 78%; top: 155px; }
+            75% { left: 20%; top: 155px; }
+            100% { left: 20%; top: 45px; }
+        }
+
+        .observation {
+            background: #eafaf0;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            line-height: 1.8;
+        }
+
+        .reset-btn {
+            border: none;
+            background: #6255df;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 9px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 15px;
+        }
+
+        .reset-btn:hover {
+            background: #4135b5;
+        }
+
+        @media(max-width: 750px) {
+            .experiment-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experiment-header h1 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">⚡ Physics Virtual Lab</div>
+        <a href="../physics.html" class="nav-btn">Back to Physics</a>
+    </nav>
+</header>
+
+<main class="experiment">
+
+    <div class="experiment-header">
+        <span class="tag">PHYSICS EXPERIMENT</span>
+        <h1>Ohm's Law</h1>
+        <p>Explore the relationship between voltage, current and resistance.</p>
+    </div>
+
+    <div class="experiment-grid">
+
+        <div class="lab-panel">
+
+            <h2>🎛️ Experiment Controls</h2>
+
+            <div class="control-group">
+                <label>Voltage (V)</label>
+                <input type="range" id="voltage" min="1" max="20" value="10">
+                <p class="value"><span id="voltageValue">10</span> Volts</p>
+            </div>
+
+            <div class="control-group">
+                <label>Resistance (R)</label>
+                <input type="range" id="resistance" min="1" max="100" value="10">
+                <p class="value"><span id="resistanceValue">10</span> Ohms</p>
+            </div>
+
+            <div class="result-box">
+                <h2>Live Results</h2>
+
+                <p>Voltage: <b id="vResult">10 V</b></p>
+                <p>Resistance: <b id="rResult">10 Ω</b></p>
+                <p>Current: <b id="iResult">1 A</b></p>
+
+                <h2 style="margin-top:15px;">Formula</h2>
+                <h2>V = I × R</h2>
+            </div>
+
+            <button class="reset-btn" onclick="resetExperiment()">
+                ↻ Reset Experiment
+            </button>
+
+        </div>
+
+        <div class="lab-panel">
+
+            <h2>🔌 Virtual Circuit</h2>
+
+            <div class="circuit">
+
+                <div class="wire top"></div>
+                <div class="wire bottom"></div>
+                <div class="wire left"></div>
+                <div class="wire right"></div>
+
+                <div class="battery">🔋</div>
+                <div class="resistor">〰️</div>
+
+                <div class="electron"></div>
+
+            </div>
+
+            <h3>Current Observation</h3>
+
+            <div class="observation">
+                <p id="observation">
+                    Current flows through the circuit.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="lab-panel" style="margin-top:25px;">
+
+        <h2>📘 Experiment Details</h2>
+
+        <h3>Aim</h3>
+        <p>To verify Ohm's Law by studying the relationship between voltage and current.</p>
+
+        <br>
+
+        <h3>Required Materials</h3>
+        <p>Battery, resistor, connecting wires and ammeter (virtual simulation).</p>
+
+        <br>
+
+        <h3>Procedure</h3>
+        <ol>
+            <li>Adjust the voltage slider.</li>
+            <li>Adjust the resistance slider.</li>
+            <li>Observe the calculated current.</li>
+            <li>Change the values and compare the results.</li>
+        </ol>
+
+        <br>
+
+        <h3>Result</h3>
+        <p id="finalResult">The current is calculated using Ohm's Law.</p>
+
+        <br>
+
+        <h3>Conclusion</h3>
+        <p>At constant resistance, current increases with voltage. At constant voltage, current decreases when resistance increases.</p>
+
+    </div>
+
+</main>
+
+<footer>
+    <p>Virtual Lab for Science | Learn • Experiment • Discover</p>
+</footer>
+
+<script>
+    const voltage = document.getElementById("voltage");
+    const resistance = document.getElementById("resistance");
+
+    function updateExperiment() {
+
+        let v = Number(voltage.value);
+        let r = Number(resistance.value);
+
+        let current = v / r;
+
+        document.getElementById("voltageValue").textContent = v;
+        document.getElementById("resistanceValue").textContent = r;
+
+        document.getElementById("vResult").textContent = v + " V";
+        document.getElementById("rResult").textContent = r + " Ω";
+        document.getElementById("iResult").textContent = current.toFixed(2) + " A";
+
+        let observation = "";
+
+        if (current > 1) {
+            observation = "High current is flowing because the voltage is high relative to the resistance.";
+        }
+        else if (current < 0.5) {
+            observation = "Low current is flowing because the resistance is high relative to the voltage.";
+        }
+        else {
+            observation = "Moderate current is flowing through the circuit.";
+        }
+
+        document.getElementById("observation").textContent = observation;
+
+        document.getElementById("finalResult").textContent =
+            "For " + v + " V and " + r + " Ω, the calculated current is " +
+            current.toFixed(2) + " A.";
+    }
+
+    voltage.addEventListener("input", updateExperiment);
+    resistance.addEventListener("input", updateExperiment);
+
+    function resetExperiment() {
+        voltage.value = 10;
+        resistance.value = 10;
+        updateExperiment();
+    }
+
+    updateExperiment();
+</script>
+
+</body>
+</html>

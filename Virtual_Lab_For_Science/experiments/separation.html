@@ -1,0 +1,383 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Separation of Mixtures - Virtual Lab</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .lab-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .lab-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .lab-header h1, .lab-card h2 {
+            color: #3156c8;
+        }
+
+        .lab-card {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .method-btn {
+            padding: 18px;
+            background: #edf2ff;
+            color: #243b80;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .method-btn.active {
+            background: #dce6ff;
+            border-color: #3156c8;
+        }
+
+        .simulation {
+            background: #f5f8ff;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            min-height: 260px;
+            margin-top: 20px;
+        }
+
+        .visual {
+            font-size: 65px;
+            margin: 20px 0;
+        }
+
+        .simulation h3 {
+            color: #3156c8;
+        }
+
+        .run-btn {
+            padding: 13px 30px;
+            background: #3156c8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+
+        .run-btn:hover {
+            background: #203c96;
+        }
+
+        .progress-container {
+            height: 16px;
+            background: #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: #16a36a;
+            transition: width 0.4s;
+        }
+
+        .result-box {
+            background: #e9f8ef;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            line-height: 1.8;
+        }
+
+        .lab-card h3 {
+            margin-top: 20px;
+        }
+
+        @media(max-width: 600px) {
+            .lab-container {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="lab-container">
+
+    <div class="lab-header">
+        <h1>Separation of Mixtures</h1>
+        <p>Discover how different techniques separate useful substances from mixtures.</p>
+    </div>
+
+    <div class="lab-card">
+        <h2>1. Choose a Separation Method</h2>
+
+        <div class="method-grid">
+            <button class="method-btn active" onclick="selectMethod('filtration', this)">
+                🧪 Filtration
+            </button>
+
+            <button class="method-btn" onclick="selectMethod('evaporation', this)">
+                ☀️ Evaporation
+            </button>
+
+            <button class="method-btn" onclick="selectMethod('magnetic', this)">
+                🧲 Magnetic Separation
+            </button>
+
+            <button class="method-btn" onclick="selectMethod('sedimentation', this)">
+                🥛 Sedimentation
+            </button>
+        </div>
+    </div>
+
+    <div class="lab-card">
+        <h2>2. Interactive Experiment</h2>
+
+        <div class="simulation">
+
+            <h3 id="methodTitle">Filtration</h3>
+
+            <div class="visual" id="visual">🧪</div>
+
+            <p id="description">
+                Filtration separates insoluble solids from liquids using filter paper.
+            </p>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progress"></div>
+            </div>
+
+            <p id="status">Ready to begin the experiment.</p>
+
+            <button class="run-btn" onclick="runExperiment()" id="runButton">
+                Start Experiment
+            </button>
+
+            <button class="run-btn" onclick="resetExperiment()" style="background:#666;">
+                Reset
+            </button>
+
+        </div>
+
+        <div class="result-box" id="result">
+            <h3>Experiment Result</h3>
+            Select a method and start the experiment to see the result.
+        </div>
+    </div>
+
+    <div class="lab-card">
+        <h2>3. Experiment Details</h2>
+
+        <h3>Aim</h3>
+        <p>To study different physical methods used to separate mixtures.</p>
+
+        <h3>Materials Required</h3>
+        <p>Filter paper, funnel, beaker, salt water, sand and water mixture, magnet and iron filings.</p>
+
+        <h3>Procedure</h3>
+        <ol>
+            <li>Select a separation technique.</li>
+            <li>Read the description of the selected method.</li>
+            <li>Click Start Experiment.</li>
+            <li>Observe the simulation and progress.</li>
+            <li>Read the final result.</li>
+            <li>Repeat using the other techniques.</li>
+        </ol>
+
+        <h3>Observation</h3>
+        <p id="observation">The observation will appear after completing an experiment.</p>
+
+        <h3>Conclusion</h3>
+        <p>Different separation methods are selected according to the physical properties of the substances in a mixture.</p>
+    </div>
+
+    <div style="text-align:center; margin:30px;">
+        <button class="run-btn" onclick="resetExperiment()">Reset Experiment</button>
+        <br><br>
+        <a href="../chemistry.html">← Back to Chemistry Experiments</a>
+    </div>
+
+</div>
+
+<script>
+    const methods = {
+        filtration: {
+            title: "Filtration",
+            visual: "🧪",
+            description: "Filtration separates insoluble solids from liquids using filter paper.",
+            steps: [
+                "A sand and water mixture is prepared.",
+                "The mixture is poured through filter paper.",
+                "Sand particles remain on the filter paper.",
+                "Clearer water collects in the container."
+            ],
+            result: "Sand is separated from water using filtration.",
+            observation: "Sand remains on the filter paper while water passes through it."
+        },
+
+        evaporation: {
+            title: "Evaporation",
+            visual: "☀️",
+            description: "Evaporation separates a dissolved solid from a liquid by heating.",
+            steps: [
+                "Salt water is placed in an evaporating dish.",
+                "Heat is applied to the solution.",
+                "Water gradually changes into water vapour.",
+                "Salt remains in the dish."
+            ],
+            result: "Salt is recovered from salt water by evaporation.",
+            observation: "Water evaporates while dissolved salt remains behind."
+        },
+
+        magnetic: {
+            title: "Magnetic Separation",
+            visual: "🧲",
+            description: "A magnet attracts magnetic materials such as iron from a mixture.",
+            steps: [
+                "A mixture of sand and iron filings is prepared.",
+                "A magnet is brought close to the mixture.",
+                "Iron filings are attracted to the magnet.",
+                "Sand remains behind."
+            ],
+            result: "Iron filings are separated from sand using a magnet.",
+            observation: "Iron particles are attracted by the magnet, while sand is not."
+        },
+
+        sedimentation: {
+            title: "Sedimentation",
+            visual: "🥛",
+            description: "Sedimentation allows heavier insoluble particles to settle at the bottom of a liquid.",
+            steps: [
+                "A muddy water mixture is prepared.",
+                "The mixture is left undisturbed.",
+                "Heavier mud particles settle at the bottom.",
+                "Clearer water remains above the sediment."
+            ],
+            result: "Mud particles settle at the bottom through sedimentation.",
+            observation: "Heavier insoluble particles settle down due to gravity."
+        }
+    };
+
+    let selectedMethod = "filtration";
+    let running = false;
+    let timer = null;
+
+    function selectMethod(method, button) {
+        clearInterval(timer);
+        running = false;
+        selectedMethod = method;
+
+        document.querySelectorAll(".method-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        const data = methods[method];
+
+        document.getElementById("methodTitle").textContent = data.title;
+        document.getElementById("visual").textContent = data.visual;
+        document.getElementById("description").textContent = data.description;
+        document.getElementById("progress").style.width = "0%";
+        document.getElementById("status").textContent =
+            "Ready to begin the experiment.";
+
+        document.getElementById("runButton").disabled = false;
+        document.getElementById("runButton").textContent = "Start Experiment";
+
+        document.getElementById("result").innerHTML =
+            "<h3>Experiment Result</h3>Start the experiment to see the result.";
+
+        document.getElementById("observation").textContent =
+            "The observation will appear after completing an experiment.";
+    }
+
+    function runExperiment() {
+        if (running) return;
+
+        running = true;
+
+        const data = methods[selectedMethod];
+        let step = 0;
+
+        const button = document.getElementById("runButton");
+        button.disabled = true;
+        button.textContent = "Experiment Running...";
+
+        document.getElementById("result").innerHTML =
+            "<h3>Experiment in Progress</h3>Observe each step of the process.";
+
+        timer = setInterval(() => {
+            document.getElementById("status").textContent = data.steps[step];
+
+            const progress = ((step + 1) / data.steps.length) * 100;
+            document.getElementById("progress").style.width = progress + "%";
+
+            step++;
+
+            if (step >= data.steps.length) {
+                clearInterval(timer);
+                running = false;
+
+                button.disabled = false;
+                button.textContent = "Run Again";
+
+                document.getElementById("status").textContent =
+                    "Experiment completed successfully!";
+
+                document.getElementById("result").innerHTML = `
+                    <h3>Experiment Completed! ✅</h3>
+                    <p><strong>Method:</strong> ${data.title}</p>
+                    <p><strong>Result:</strong> ${data.result}</p>
+                `;
+
+                document.getElementById("observation").textContent =
+                    data.observation;
+            }
+        }, 1500);
+    }
+
+    function resetExperiment() {
+        clearInterval(timer);
+        running = false;
+
+        document.getElementById("progress").style.width = "0%";
+        document.getElementById("status").textContent =
+            "Ready to begin the experiment.";
+
+        document.getElementById("runButton").disabled = false;
+        document.getElementById("runButton").textContent = "Start Experiment";
+
+        document.getElementById("result").innerHTML =
+            "<h3>Experiment Result</h3>Start the experiment to see the result.";
+
+        document.getElementById("observation").textContent =
+            "The observation will appear after completing an experiment.";
+    }
+</script>
+
+</body>
+</html>
+```

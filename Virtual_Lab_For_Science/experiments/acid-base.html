@@ -1,0 +1,346 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acid and Base Identification - Virtual Lab</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .lab-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .lab-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .lab-header h1 {
+            color: #3156c8;
+        }
+
+        .lab-card {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .solution-btn {
+            padding: 18px 10px;
+            background: #edf2ff;
+            color: #243b80;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .solution-btn.active {
+            border-color: #3156c8;
+            background: #dce6ff;
+        }
+
+        .solution-btn:hover {
+            background: #dce6ff;
+        }
+
+        .test-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .beaker {
+            width: 150px;
+            height: 180px;
+            border: 5px solid #777;
+            border-top: none;
+            border-radius: 5px 5px 25px 25px;
+            position: relative;
+            overflow: hidden;
+            background: #f5faff;
+        }
+
+        .liquid {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 65%;
+            background: #a7d8ff;
+            transition: background 0.4s;
+        }
+
+        .litmus-paper {
+            width: 35px;
+            height: 130px;
+            background: #e94c4c;
+            border-radius: 5px;
+            transition: background 0.4s;
+            border: 1px solid #aaa;
+        }
+
+        .litmus-label {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .test-button {
+            display: block;
+            margin: 20px auto;
+            padding: 13px 30px;
+            border: none;
+            border-radius: 8px;
+            background: #3156c8;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .test-button:hover {
+            background: #203c96;
+        }
+
+        .result-box {
+            background: #edf2ff;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+            line-height: 1.8;
+        }
+
+        .result-box h2 {
+            color: #3156c8;
+        }
+
+        .lab-card h2 {
+            color: #3156c8;
+        }
+
+        @media(max-width: 600px) {
+            .lab-container {
+                padding: 12px;
+            }
+
+            .test-area {
+                gap: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="lab-container">
+
+    <div class="lab-header">
+        <h1>Acid and Base Identification</h1>
+        <p>Discover how acids and bases can be identified using red and blue litmus paper.</p>
+    </div>
+
+    <div class="lab-card">
+        <h2>1. Select a Solution</h2>
+        <p>Choose a solution to test in the virtual laboratory.</p>
+
+        <div class="solution-grid">
+            <button class="solution-btn active" onclick="selectSolution('lemon')">🍋 Lemon Juice</button>
+            <button class="solution-btn" onclick="selectSolution('vinegar')">🥣 Vinegar</button>
+            <button class="solution-btn" onclick="selectSolution('soap')">🧼 Soap Water</button>
+            <button class="solution-btn" onclick="selectSolution('baking')">🥄 Baking Soda</button>
+            <button class="solution-btn" onclick="selectSolution('water')">💧 Pure Water</button>
+            <button class="solution-btn" onclick="selectSolution('salt')">🧂 Salt Water</button>
+        </div>
+    </div>
+
+    <div class="lab-card">
+        <h2>2. Perform the Litmus Test</h2>
+
+        <div class="test-area">
+
+            <div>
+                <div class="beaker">
+                    <div class="liquid" id="liquid"></div>
+                </div>
+                <p class="litmus-label" id="selectedName">Lemon Juice</p>
+            </div>
+
+            <div>
+                <div class="litmus-paper" id="redPaper"></div>
+                <p class="litmus-label">Red Litmus</p>
+            </div>
+
+            <div>
+                <div class="litmus-paper" id="bluePaper" style="background:#2676dc;"></div>
+                <p class="litmus-label">Blue Litmus</p>
+            </div>
+
+        </div>
+
+        <button class="test-button" onclick="performTest()">
+            Test Solution
+        </button>
+
+        <div class="result-box" id="result">
+            <h2>Waiting for Test...</h2>
+            Select a solution and click Test Solution.
+        </div>
+    </div>
+
+    <div class="lab-card">
+        <h2>3. Experiment Details</h2>
+
+        <h3>Aim</h3>
+        <p>To identify acidic, basic and neutral solutions using litmus paper.</p>
+
+        <h3>Materials Required</h3>
+        <p>Red litmus paper, blue litmus paper, lemon juice, vinegar, soap water, baking soda solution, pure water and salt water.</p>
+
+        <h3>Procedure</h3>
+        <ol>
+            <li>Select one solution from the available options.</li>
+            <li>Observe the red and blue litmus paper.</li>
+            <li>Click the Test Solution button.</li>
+            <li>Observe the colour changes.</li>
+            <li>Record whether the solution is acidic, basic or neutral.</li>
+            <li>Repeat the experiment with other solutions.</li>
+        </ol>
+
+        <h3>Result</h3>
+        <p id="finalResult">The test result will appear after testing a solution.</p>
+
+        <h3>Conclusion</h3>
+        <p>Acids turn blue litmus red, bases turn red litmus blue, and neutral solutions do not change either litmus paper.</p>
+    </div>
+
+    <div style="text-align:center; margin:30px;">
+        <button class="test-button" onclick="resetExperiment()">Reset Experiment</button>
+        <a href="../chemistry.html">← Back to Chemistry Experiments</a>
+    </div>
+
+</div>
+
+<script>
+    const solutions = {
+        lemon: {
+            name: "Lemon Juice",
+            type: "Acidic",
+            ph: 2,
+            red: "#e94c4c",
+            blue: "#e94c4c",
+            liquid: "#ffe18c",
+            observation: "Blue litmus turns red. Red litmus remains red."
+        },
+        vinegar: {
+            name: "Vinegar",
+            type: "Acidic",
+            ph: 3,
+            red: "#e94c4c",
+            blue: "#e94c4c",
+            liquid: "#f3e6c7",
+            observation: "Blue litmus turns red. Red litmus remains red."
+        },
+        soap: {
+            name: "Soap Water",
+            type: "Basic",
+            ph: 10,
+            red: "#2676dc",
+            blue: "#2676dc",
+            liquid: "#b8edff",
+            observation: "Red litmus turns blue. Blue litmus remains blue."
+        },
+        baking: {
+            name: "Baking Soda Solution",
+            type: "Basic",
+            ph: 8,
+            red: "#2676dc",
+            blue: "#2676dc",
+            liquid: "#e7f4ff",
+            observation: "Red litmus turns blue. Blue litmus remains blue."
+        },
+        water: {
+            name: "Pure Water",
+            type: "Neutral",
+            ph: 7,
+            red: "#e94c4c",
+            blue: "#2676dc",
+            liquid: "#8bd3ff",
+            observation: "Neither red nor blue litmus changes colour."
+        },
+        salt: {
+            name: "Salt Water",
+            type: "Neutral",
+            ph: 7,
+            red: "#e94c4c",
+            blue: "#2676dc",
+            liquid: "#b4e2ff",
+            observation: "Neither red nor blue litmus changes colour."
+        }
+    };
+
+    let selected = "lemon";
+
+    function selectSolution(key) {
+        selected = key;
+
+        document.querySelectorAll(".solution-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        event.currentTarget.classList.add("active");
+
+        const solution = solutions[key];
+
+        document.getElementById("selectedName").textContent = solution.name;
+        document.getElementById("liquid").style.background = solution.liquid;
+
+        document.getElementById("redPaper").style.background = "#e94c4c";
+        document.getElementById("bluePaper").style.background = "#2676dc";
+
+        document.getElementById("result").innerHTML =
+            "<h2>Waiting for Test...</h2>Select Test Solution to see the result.";
+
+        document.getElementById("finalResult").textContent =
+            "The test result will appear after testing a solution.";
+    }
+
+    function performTest() {
+        const solution = solutions[selected];
+
+        document.getElementById("redPaper").style.background = solution.red;
+        document.getElementById("bluePaper").style.background = solution.blue;
+
+        document.getElementById("result").innerHTML = `
+            <h2>${solution.type} Solution</h2>
+            <p><strong>Selected Solution:</strong> ${solution.name}</p>
+            <p><strong>Approximate pH:</strong> ${solution.ph}</p>
+            <p><strong>Observation:</strong> ${solution.observation}</p>
+        `;
+
+        document.getElementById("finalResult").textContent =
+            `${solution.name} is identified as a ${solution.type.toLowerCase()} solution.`;
+    }
+
+    function resetExperiment() {
+        selectSolution("lemon");
+    }
+</script>
+
+</body>
+</html>

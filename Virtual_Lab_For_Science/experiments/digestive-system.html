@@ -1,0 +1,385 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Human Digestive System | Virtual Lab</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    background: #f3f7ff;
+    color: #26334a;
+    font-family: Arial, sans-serif;
+}
+
+.lab-container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.lab-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.lab-header h1 { color: #3156c9; }
+
+.digestive-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.body-box, .info-box, .theory-box {
+    background: white;
+    padding: 22px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(30,60,120,.09);
+}
+
+.body-box h2, .info-box h2, .theory-box h2 {
+    text-align: center;
+    color: #3156c9;
+}
+
+.body-diagram {
+    width: 100%;
+    max-width: 400px;
+    display: block;
+    margin: auto;
+}
+
+.organ {
+    cursor: pointer;
+    transition: .2s;
+}
+
+.organ:hover {
+    filter: brightness(1.2);
+    stroke: #243c9c;
+    stroke-width: 4;
+}
+
+.organ.selected {
+    stroke: #ff8c00;
+    stroke-width: 5;
+}
+
+.info-box {
+    min-height: 350px;
+}
+
+.info-box h3 {
+    color: #3156c9;
+    font-size: 23px;
+}
+
+.info-box p { line-height: 1.7; }
+
+.instruction {
+    background: #edf2ff;
+    padding: 13px;
+    border-radius: 10px;
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #3156c9;
+    color: white;
+    cursor: pointer;
+    margin: 10px 4px;
+}
+
+button:hover { background: #203e9b; }
+
+.theory-box {
+    margin-top: 25px;
+    line-height: 1.8;
+}
+
+.theory-box h3 { color: #3156c9; }
+
+.food-path {
+    background: #edf2ff;
+    padding: 18px;
+    border-radius: 12px;
+    margin-top: 20px;
+    text-align: center;
+    line-height: 2;
+}
+
+.food-path span {
+    display: inline-block;
+    background: white;
+    padding: 7px 12px;
+    border-radius: 8px;
+    margin: 4px;
+    font-weight: bold;
+    color: #3156c9;
+}
+
+@media(max-width:750px) {
+    .digestive-layout { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="lab-container">
+
+<header class="lab-header">
+    <h1>👤 Human Digestive System</h1>
+    <p>Explore how food travels through the human body and gets digested.</p>
+</header>
+
+<div class="digestive-layout">
+
+<div class="body-box">
+<h2>Interactive Digestive System</h2>
+
+<svg class="body-diagram" viewBox="0 0 400 550">
+
+<!-- Body outline -->
+<path d="M145 25 Q200 0 255 25 L280 100
+L315 150 L295 210 L275 190
+L270 300 L300 510 L100 510
+L130 300 L125 190 L105 210
+L85 150 L120 100 Z"
+fill="#f4dfd2" stroke="#c49a83" stroke-width="3"/>
+
+<!-- Mouth -->
+<ellipse class="organ" data-name="Mouth"
+cx="200" cy="52" rx="20" ry="8"
+fill="#e45b66" stroke="#a52e42" stroke-width="2"/>
+
+<!-- Oesophagus -->
+<path class="organ" data-name="Oesophagus"
+d="M193 65 L193 170 L207 170 L207 65 Z"
+fill="#e8a1a5" stroke="#ad5d65" stroke-width="2"/>
+
+<!-- Liver -->
+<path class="organ" data-name="Liver"
+d="M125 175 Q160 145 205 170
+L205 220 Q160 240 125 210 Z"
+fill="#a65348" stroke="#77382f" stroke-width="3"/>
+
+<!-- Stomach -->
+<path class="organ" data-name="Stomach"
+d="M205 170 Q255 150 265 190
+Q290 245 240 275
+Q205 290 190 250
+Q175 220 205 170 Z"
+fill="#ee9b85" stroke="#bd6655" stroke-width="3"/>
+
+<!-- Gall bladder -->
+<ellipse class="organ" data-name="Gall Bladder"
+cx="190" cy="220" rx="12" ry="23"
+fill="#78ad55" stroke="#4d8039" stroke-width="2"/>
+
+<!-- Pancreas -->
+<path class="organ" data-name="Pancreas"
+d="M150 260 Q190 245 230 265
+Q205 280 160 280 Z"
+fill="#e5b56b" stroke="#b4863c" stroke-width="2"/>
+
+<!-- Small intestine -->
+<path class="organ" data-name="Small Intestine"
+d="M150 290 Q230 275 250 305
+Q260 325 150 320
+Q130 345 250 345
+Q260 365 150 370
+Q130 395 250 395
+Q260 420 155 415"
+stroke="#e5a34b" stroke-width="12"
+fill="none" stroke-linecap="round"/>
+
+<!-- Large intestine -->
+<path class="organ" data-name="Large Intestine"
+d="M140 285 L130 305 L130 420
+Q130 445 155 445 L245 445
+Q270 445 270 420 L270 305 L255 285"
+stroke="#a66b9b" stroke-width="18"
+fill="none" stroke-linecap="round"/>
+
+<!-- Rectum -->
+<path class="organ" data-name="Rectum"
+d="M193 445 L193 485 L207 485 L207 445 Z"
+fill="#a66b9b" stroke="#78436e" stroke-width="2"/>
+
+</svg>
+
+<p style="text-align:center;color:#65728a">
+👆 Click any coloured organ to learn its function.
+</p>
+
+</div>
+
+<div class="info-box">
+<h2>🔬 Organ Information</h2>
+
+<div id="organInfo">
+<h3>Welcome to the Digestive System Lab!</h3>
+<p>Select an organ from the diagram to understand its role in digestion.</p>
+
+<div class="instruction">
+<strong>Activity:</strong><br>
+Explore the mouth, oesophagus, stomach, intestines and other digestive organs.
+</div>
+</div>
+
+<button onclick="resetSelection()">Reset Selection</button>
+</div>
+
+</div>
+
+<div class="theory-box">
+
+<h2>🍎 Path of Food in the Human Body</h2>
+
+<div class="food-path">
+<span>Mouth</span> →
+<span>Oesophagus</span> →
+<span>Stomach</span> →
+<span>Small Intestine</span> →
+<span>Large Intestine</span> →
+<span>Rectum</span> →
+<span>Anus</span>
+</div>
+
+<h2>🧪 Experiment Details</h2>
+
+<h3>Aim</h3>
+<p>To study the major organs of the human digestive system and understand their functions.</p>
+
+<h3>Materials Required</h3>
+<p>Computer or mobile device, interactive digestive system diagram and observation notes.</p>
+
+<h3>Procedure</h3>
+<ol>
+<li>Open the interactive digestive system diagram.</li>
+<li>Click on different digestive organs.</li>
+<li>Read the function of each organ.</li>
+<li>Follow the path of food through the digestive tract.</li>
+<li>Record your observations.</li>
+</ol>
+
+<h3>Observation</h3>
+<p>Food passes through several organs. Digestion breaks food into smaller molecules, which can be absorbed and used by the body.</p>
+
+<h3>Result</h3>
+<p>The major organs and their roles in human digestion were studied successfully.</p>
+
+<h3>Conclusion</h3>
+<p>The digestive system breaks down food, absorbs nutrients and eliminates undigested waste materials.</p>
+
+</div>
+
+</div>
+
+<script>
+const organDetails = {
+
+"Mouth": {
+description: "The mouth is the entry point of food into the digestive system.",
+function: "Teeth break food into smaller pieces, while saliva begins the digestion of starch."
+},
+
+"Oesophagus": {
+description: "The oesophagus is a muscular tube connecting the mouth to the stomach.",
+function: "Moves food towards the stomach using wave-like muscular contractions called peristalsis."
+},
+
+"Stomach": {
+description: "The stomach is a muscular organ that temporarily stores food.",
+function: "Mixes food with gastric juice and begins the digestion of proteins."
+},
+
+"Liver": {
+description: "The liver is a large organ located in the upper right part of the abdomen.",
+function: "Produces bile, which helps in the digestion and absorption of fats."
+},
+
+"Gall Bladder": {
+description: "The gall bladder is a small organ located beneath the liver.",
+function: "Stores and concentrates bile before releasing it into the small intestine."
+},
+
+"Pancreas": {
+description: "The pancreas is a gland located behind the stomach.",
+function: "Produces digestive enzymes and bicarbonate that enter the small intestine."
+},
+
+"Small Intestine": {
+description: "The small intestine is a long, coiled tube.",
+function: "Completes most chemical digestion and absorbs most nutrients into the body."
+},
+
+"Large Intestine": {
+description: "The large intestine surrounds much of the small intestine.",
+function: "Absorbs water and electrolytes and helps form faeces."
+},
+
+"Rectum": {
+description: "The rectum is the final section of the large intestine.",
+function: "Stores faeces before they are eliminated through the anus."
+}
+
+};
+
+document.querySelectorAll(".organ").forEach(organ => {
+
+organ.addEventListener("click", () => {
+
+const name = organ.dataset.name;
+const details = organDetails[name];
+
+document.querySelectorAll(".organ").forEach(item => {
+item.classList.remove("selected");
+});
+
+document.querySelectorAll(".organ[data-name='" + name + "']")
+.forEach(item => item.classList.add("selected"));
+
+document.getElementById("organInfo").innerHTML = `
+<h3>👤${name}</h3>
+<p>${details.description}</p>
+<div class="instruction">
+<strong>Function:</strong><br>
+${details.function}
+</div>
+`;
+
+});
+
+});
+
+function resetSelection() {
+
+document.querySelectorAll(".organ").forEach(item => {
+item.classList.remove("selected");
+});
+
+document.getElementById("organInfo").innerHTML = `
+<h3>Welcome to the Digestive System Lab!</h3>
+<p>Select an organ from the diagram to understand its role in digestion.</p>
+<div class="instruction">
+<strong>Activity:</strong><br>
+Explore the mouth, oesophagus, stomach, intestines and other digestive organs.
+</div>
+`;
+
+}
+</script>
+
+</body>
+</html>

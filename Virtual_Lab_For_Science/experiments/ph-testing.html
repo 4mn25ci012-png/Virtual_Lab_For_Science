@@ -1,0 +1,402 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pH Testing - Virtual Science Lab</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .lab-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .lab-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .lab-header h1,
+        .lab-card h2 {
+            color: #3156c8;
+        }
+
+        .lab-card {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .liquid-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .liquid-btn {
+            padding: 15px;
+            background: #edf2ff;
+            color: #243b80;
+            border: 2px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .liquid-btn.active {
+            border-color: #3156c8;
+            background: #dce6ff;
+        }
+
+        .test-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .beaker {
+            width: 140px;
+            height: 170px;
+            border: 5px solid #777;
+            border-top: none;
+            border-radius: 5px 5px 25px 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .liquid {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 65%;
+            background: #ffdf8b;
+            transition: background 0.4s;
+        }
+
+        .indicator {
+            width: 45px;
+            height: 140px;
+            background: #f0a0d0;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            transition: background 0.4s;
+        }
+
+        .label {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .test-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 13px 30px;
+            background: #3156c8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .test-btn:hover {
+            background: #203c96;
+        }
+
+        .ph-scale {
+            display: flex;
+            height: 45px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 25px 0 8px;
+        }
+
+        .ph-scale div {
+            flex: 1;
+        }
+
+        .ph-numbers {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+        }
+
+        .result-box {
+            background: #edf2ff;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            line-height: 1.8;
+            margin-top: 20px;
+        }
+
+        .ph-value {
+            font-size: 40px;
+            font-weight: bold;
+            color: #3156c8;
+        }
+
+        .lab-card h3 {
+            margin-top: 20px;
+        }
+
+        @media(max-width: 600px) {
+            .lab-container {
+                padding: 12px;
+            }
+
+            .test-area {
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="lab-container">
+
+    <div class="lab-header">
+        <h1>pH Testing Experiment</h1>
+        <p>Explore the pH scale and discover whether common liquids are acidic, basic or neutral.</p>
+    </div>
+
+    <div class="lab-card">
+        <h2>1. Select a Liquid</h2>
+        <p>Choose any liquid to perform the virtual pH test.</p>
+
+        <div class="liquid-grid">
+            <button class="liquid-btn active" onclick="selectLiquid('lemon', this)">🍋 Lemon Juice</button>
+            <button class="liquid-btn" onclick="selectLiquid('vinegar', this)">🥣 Vinegar</button>
+            <button class="liquid-btn" onclick="selectLiquid('coffee', this)">☕ Coffee</button>
+            <button class="liquid-btn" onclick="selectLiquid('water', this)">💧 Pure Water</button>
+            <button class="liquid-btn" onclick="selectLiquid('milk', this)">🥛 Milk</button>
+            <button class="liquid-btn" onclick="selectLiquid('baking', this)">🥄 Baking Soda</button>
+            <button class="liquid-btn" onclick="selectLiquid('soap', this)">🧼 Soap Water</button>
+            <button class="liquid-btn" onclick="selectLiquid('bleach', this)">🧴 Bleach</button>
+        </div>
+    </div>
+
+    <div class="lab-card">
+        <h2>2. Perform pH Test</h2>
+
+        <div class="test-area">
+
+            <div>
+                <div class="beaker">
+                    <div class="liquid" id="liquid"></div>
+                </div>
+                <p class="label" id="liquidName">Lemon Juice</p>
+            </div>
+
+            <div>
+                <div class="indicator" id="indicator"></div>
+                <p class="label">pH Indicator</p>
+            </div>
+
+        </div>
+
+        <button class="test-btn" onclick="testPH()">Test pH Level</button>
+
+        <div class="result-box" id="result">
+            <h2>Waiting for Test...</h2>
+            Select a liquid and click Test pH Level.
+        </div>
+    </div>
+
+    <div class="lab-card">
+        <h2>3. Understanding the pH Scale</h2>
+
+        <p>The pH scale ranges from 0 to 14.</p>
+
+        <div class="ph-scale">
+            <div style="background:#d71920"></div>
+            <div style="background:#ed4729"></div>
+            <div style="background:#f27c36"></div>
+            <div style="background:#f5a623"></div>
+            <div style="background:#e7ce3d"></div>
+            <div style="background:#b9cf49"></div>
+            <div style="background:#65bd59"></div>
+            <div style="background:#39a9a5"></div>
+            <div style="background:#298bd0"></div>
+            <div style="background:#3262c5"></div>
+            <div style="background:#4544aa"></div>
+            <div style="background:#693c9b"></div>
+            <div style="background:#86358e"></div>
+            <div style="background:#a62c83"></div>
+            <div style="background:#bd267b"></div>
+        </div>
+
+        <div class="ph-numbers">
+            <span>0</span><span>7</span><span>14</span>
+        </div>
+
+        <p>🔴 pH below 7: Acidic</p>
+        <p>🟢 pH equal to 7: Neutral</p>
+        <p>🔵 pH above 7: Basic</p>
+    </div>
+
+    <div class="lab-card">
+        <h2>4. Experiment Details</h2>
+
+        <h3>Aim</h3>
+        <p>To determine the pH values of different liquids and classify them as acidic, basic or neutral.</p>
+
+        <h3>Materials Required</h3>
+        <p>pH indicator paper, beakers, lemon juice, vinegar, coffee, water, milk, baking soda solution and soap water.</p>
+
+        <h3>Procedure</h3>
+        <ol>
+            <li>Select a liquid from the available options.</li>
+            <li>Observe the selected liquid in the beaker.</li>
+            <li>Click the Test pH Level button.</li>
+            <li>Observe the indicator colour.</li>
+            <li>Read the pH value and identify the nature of the liquid.</li>
+            <li>Repeat the experiment with different liquids.</li>
+        </ol>
+
+        <h3>Result</h3>
+        <p id="finalResult">The result will appear after performing the pH test.</p>
+
+        <h3>Conclusion</h3>
+        <p>The pH scale helps identify the acidic, basic or neutral nature of a solution.</p>
+    </div>
+
+    <div style="text-align:center; margin:30px;">
+        <button class="test-btn" onclick="resetExperiment()">Reset Experiment</button>
+        <br><br>
+        <a href="../chemistry.html">← Back to Chemistry Experiments</a>
+    </div>
+
+</div>
+
+<script>
+    const liquids = {
+        lemon: {
+            name: "Lemon Juice",
+            ph: 2,
+            type: "Strongly Acidic",
+            color: "#ed4729",
+            liquid: "#ffe18b"
+        },
+        vinegar: {
+            name: "Vinegar",
+            ph: 3,
+            type: "Acidic",
+            color: "#f27c36",
+            liquid: "#f1e2c5"
+        },
+        coffee: {
+            name: "Coffee",
+            ph: 5,
+            type: "Weakly Acidic",
+            color: "#b9cf49",
+            liquid: "#75452a"
+        },
+        water: {
+            name: "Pure Water",
+            ph: 7,
+            type: "Neutral",
+            color: "#65bd59",
+            liquid: "#8bd3ff"
+        },
+        milk: {
+            name: "Milk",
+            ph: 6,
+            type: "Slightly Acidic",
+            color: "#39a9a5",
+            liquid: "#fff5df"
+        },
+        baking: {
+            name: "Baking Soda Solution",
+            ph: 9,
+            type: "Basic",
+            color: "#298bd0",
+            liquid: "#e7f4ff"
+        },
+        soap: {
+            name: "Soap Water",
+            ph: 10,
+            type: "Basic",
+            color: "#4544aa",
+            liquid: "#b8edff"
+        },
+        bleach: {
+            name: "Bleach",
+            ph: 12,
+            type: "Strongly Basic",
+            color: "#86358e",
+            liquid: "#f5f5df"
+        }
+    };
+
+    let selected = "lemon";
+
+    function selectLiquid(key, button) {
+        selected = key;
+
+        document.querySelectorAll(".liquid-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        const liquid = liquids[key];
+
+        document.getElementById("liquidName").textContent = liquid.name;
+        document.getElementById("liquid").style.background = liquid.liquid;
+
+        document.getElementById("indicator").style.background = "#f0a0d0";
+
+        document.getElementById("result").innerHTML =
+            "<h2>Waiting for Test...</h2>Select Test pH Level to see the result.";
+
+        document.getElementById("finalResult").textContent =
+            "The result will appear after performing the pH test.";
+    }
+
+    function testPH() {
+        const liquid = liquids[selected];
+
+        let category;
+
+        if (liquid.ph < 7) {
+            category = "Acidic";
+        } else if (liquid.ph > 7) {
+            category = "Basic";
+        } else {
+            category = "Neutral";
+        }
+
+        document.getElementById("indicator").style.background = liquid.color;
+
+        document.getElementById("result").innerHTML = `
+            <h2>${liquid.type}</h2>
+            <div class="ph-value">${liquid.ph}</div>
+            <p><strong>Liquid:</strong> ${liquid.name}</p>
+            <p><strong>pH Value:</strong> ${liquid.ph}</p>
+            <p><strong>Nature:</strong> ${category}</p>
+        `;
+
+        document.getElementById("finalResult").textContent =
+            `${liquid.name} has an approximate pH value of ${liquid.ph} and is ${category.toLowerCase()}.`;
+    }
+
+    function resetExperiment() {
+        const lemonButton = document.querySelector(".liquid-btn");
+        selectLiquid("lemon", lemonButton);
+    }
+</script>
+
+</body>
+</html>

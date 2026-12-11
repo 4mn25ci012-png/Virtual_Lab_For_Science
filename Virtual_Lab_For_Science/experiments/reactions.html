@@ -1,0 +1,466 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemical Reactions - Virtual Lab</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .lab-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .lab-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .lab-header h1,
+        .lab-card h2 {
+            color: #3156c8;
+        }
+
+        .lab-card {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .reaction-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .reaction-btn {
+            padding: 18px;
+            border: 2px solid transparent;
+            background: #edf2ff;
+            color: #243b80;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .reaction-btn.active {
+            background: #dce6ff;
+            border-color: #3156c8;
+        }
+
+        .simulation {
+            background: #f5f8ff;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 20px;
+            min-height: 300px;
+        }
+
+        .reaction-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .chemical {
+            width: 110px;
+            min-height: 110px;
+            border-radius: 15px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            font-size: 32px;
+            padding: 10px;
+        }
+
+        .chemical span {
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .plus {
+            font-size: 30px;
+            font-weight: bold;
+            color: #3156c8;
+        }
+
+        .reaction-arrow {
+            font-size: 30px;
+            color: #16a36a;
+        }
+
+        .run-btn {
+            padding: 13px 30px;
+            border: none;
+            border-radius: 8px;
+            background: #3156c8;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        .run-btn:hover {
+            background: #203c96;
+        }
+
+        .result-box {
+            background: #e9f8ef;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            line-height: 1.8;
+        }
+
+        .equation {
+            background: #edf2ff;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 18px;
+            text-align: center;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .lab-card h3 {
+            margin-top: 20px;
+        }
+
+        .bubble {
+            display: inline-block;
+            font-size: 25px;
+            animation: bubble 0.7s infinite alternate;
+        }
+
+        @keyframes bubble {
+            from {
+                transform: translateY(0);
+            }
+            to {
+                transform: translateY(-15px);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .lab-container {
+                padding: 12px;
+            }
+
+            .chemical {
+                width: 85px;
+                min-height: 85px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="lab-container">
+
+    <div class="lab-header">
+        <h1>Chemical Reactions</h1>
+        <p>Explore how substances interact and form new products through chemical reactions.</p>
+    </div>
+
+    <div class="lab-card">
+        <h2>1. Select a Chemical Reaction</h2>
+
+        <div class="reaction-grid">
+
+            <button class="reaction-btn active"
+                onclick="selectReaction('neutralization', this)">
+                🧪 Neutralization
+            </button>
+
+            <button class="reaction-btn"
+                onclick="selectReaction('vinegar', this)">
+                🎈 Gas Formation
+            </button>
+
+            <button class="reaction-btn"
+                onclick="selectReaction('rusting', this)">
+                🔩 Rusting
+            </button>
+
+        </div>
+    </div>
+
+    <div class="lab-card">
+        <h2>2. Interactive Reaction Simulation</h2>
+
+        <div class="simulation">
+
+            <h3 id="reactionTitle">Acid + Base Neutralization</h3>
+
+            <div class="reaction-visual" id="visual">
+
+                <div class="chemical">
+                    🧪
+                    <span>Acid</span>
+                </div>
+
+                <div class="plus">+</div>
+
+                <div class="chemical">
+                    🧴
+                    <span>Base</span>
+                </div>
+
+                <div class="reaction-arrow">→</div>
+
+                <div class="chemical">
+                    💧
+                    <span>Salt + Water</span>
+                </div>
+
+            </div>
+
+            <p id="description">
+                An acid reacts with a base to produce salt and water.
+            </p>
+
+            <button class="run-btn" id="startButton" onclick="startReaction()">
+                Start Reaction
+            </button>
+
+            <button class="run-btn" style="background:#666;" onclick="resetReaction()">
+                Reset
+            </button>
+
+            <p id="status">Ready to perform the reaction.</p>
+
+        </div>
+
+        <div class="result-box" id="result">
+            <h3>Reaction Result</h3>
+            Select a reaction and click Start Reaction.
+        </div>
+
+        <div class="equation" id="equation">
+            HCl + NaOH → NaCl + H₂O
+        </div>
+    </div>
+
+    <div class="lab-card">
+        <h2>3. Experiment Details</h2>
+
+        <h3>Aim</h3>
+        <p>To understand different types of chemical reactions through interactive simulations.</p>
+
+        <h3>Materials Required</h3>
+        <p>Virtual beakers, dilute acid and base solutions, vinegar, baking soda, iron, oxygen and water.</p>
+
+        <h3>Procedure</h3>
+        <ol>
+            <li>Select a chemical reaction.</li>
+            <li>Observe the reactants and products.</li>
+            <li>Click Start Reaction.</li>
+            <li>Watch the reaction simulation.</li>
+            <li>Observe the chemical equation.</li>
+            <li>Record the final result.</li>
+        </ol>
+
+        <h3>Observation</h3>
+        <p id="observation">The observation will appear after completing a reaction.</p>
+
+        <h3>Result</h3>
+        <p id="finalResult">The result will appear after completing a reaction.</p>
+
+        <h3>Conclusion</h3>
+        <p>Chemical reactions transform reactants into new substances with different properties.</p>
+    </div>
+
+    <div style="text-align:center; margin:30px;">
+        <button class="run-btn" onclick="resetReaction()">Reset Experiment</button>
+        <br><br>
+        <a href="../chemistry.html">← Back to Chemistry Experiments</a>
+    </div>
+
+</div>
+
+<script>
+
+    const reactions = {
+
+        neutralization: {
+            title: "Acid + Base Neutralization",
+            description: "An acid reacts with a base to produce salt and water.",
+            equation: "HCl + NaOH → NaCl + H₂O",
+            visual: `
+                <div class="chemical">🧪<span>Hydrochloric Acid</span></div>
+                <div class="plus">+</div>
+                <div class="chemical">🧴<span>Sodium Hydroxide</span></div>
+                <div class="reaction-arrow">→</div>
+                <div class="chemical">💧<span>Salt + Water</span></div>
+            `,
+            result: "Hydrochloric acid reacts with sodium hydroxide to produce sodium chloride and water.",
+            observation: "The acid and base neutralize each other in a neutralization reaction.",
+            equation: "HCl + NaOH → NaCl + H₂O"
+        },
+
+        vinegar: {
+            title: "Vinegar + Baking Soda",
+            description: "Vinegar reacts with baking soda and releases carbon dioxide gas.",
+            equation: "CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂",
+            visual: `
+                <div class="chemical">🥣<span>Vinegar</span></div>
+                <div class="plus">+</div>
+                <div class="chemical">🥄<span>Baking Soda</span></div>
+                <div class="reaction-arrow">→</div>
+                <div class="chemical">🫧<span>CO₂ Gas</span></div>
+            `,
+            result: "Carbon dioxide gas is produced along with water and sodium acetate.",
+            observation: "Bubbles form because carbon dioxide gas is released during the reaction.",
+            equation: "CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂"
+        },
+
+        rusting: {
+            title: "Rusting of Iron",
+            description: "Iron reacts with oxygen and moisture to form hydrated iron oxide (rust).",
+            equation: "Iron + Oxygen + Water → Rust",
+            visual: `
+                <div class="chemical">🔩<span>Iron</span></div>
+                <div class="plus">+</div>
+                <div class="chemical">🌬️<span>Oxygen + Water</span></div>
+                <div class="reaction-arrow">→</div>
+                <div class="chemical">🟤<span>Rust</span></div>
+            `,
+            result: "Iron reacts with oxygen and moisture to form hydrated iron oxide.",
+            observation: "A reddish-brown layer of rust develops on the iron surface over time.",
+            equation: "Iron + Oxygen + Water → Hydrated Iron Oxide"
+        }
+
+    };
+
+    let selected = "neutralization";
+    let running = false;
+    let timer = null;
+
+    function selectReaction(type, button) {
+
+        clearTimeout(timer);
+        running = false;
+        selected = type;
+
+        document.querySelectorAll(".reaction-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        resetReaction();
+
+        const data = reactions[type];
+
+        document.getElementById("reactionTitle").textContent = data.title;
+        document.getElementById("description").textContent = data.description;
+        document.getElementById("visual").innerHTML = data.visual;
+        document.getElementById("equation").textContent = data.equation;
+
+    }
+
+    function startReaction() {
+
+        if (running) return;
+
+        running = true;
+
+        const data = reactions[selected];
+
+        const button = document.getElementById("startButton");
+
+        button.disabled = true;
+        button.textContent = "Reaction in Progress...";
+
+        document.getElementById("status").textContent =
+            "Reactants are interacting...";
+
+        document.getElementById("result").innerHTML =
+            "<h3>Reaction in Progress</h3>Observe the changes taking place.";
+
+        timer = setTimeout(() => {
+
+            running = false;
+
+            button.disabled = false;
+            button.textContent = "Run Again";
+
+            document.getElementById("status").textContent =
+                "Reaction completed successfully!";
+
+            if (selected === "vinegar") {
+                document.getElementById("visual").innerHTML +=
+                    '<div class="bubble">🫧 🫧 🫧</div>';
+            }
+
+            if (selected === "rusting") {
+                document.getElementById("visual").innerHTML =
+                    document.getElementById("visual").innerHTML.replace(
+                        "🔩", "🟤"
+                    );
+            }
+
+            document.getElementById("result").innerHTML = `
+                <h3>Reaction Completed! ✅</h3>
+                <p>${data.result}</p>
+            `;
+
+            document.getElementById("observation").textContent =
+                data.observation;
+
+            document.getElementById("finalResult").textContent =
+                data.result;
+
+        }, 2500);
+
+    }
+
+    function resetReaction() {
+
+        clearTimeout(timer);
+        running = false;
+
+        const data = reactions[selected];
+
+        document.getElementById("reactionTitle").textContent = data.title;
+        document.getElementById("description").textContent = data.description;
+        document.getElementById("visual").innerHTML = data.visual;
+        document.getElementById("equation").textContent = data.equation;
+
+        document.getElementById("startButton").disabled = false;
+        document.getElementById("startButton").textContent = "Start Reaction";
+
+        document.getElementById("status").textContent =
+            "Ready to perform the reaction.";
+
+        document.getElementById("result").innerHTML =
+            "<h3>Reaction Result</h3>Start the reaction to see the result.";
+
+        document.getElementById("observation").textContent =
+            "The observation will appear after completing a reaction.";
+
+        document.getElementById("finalResult").textContent =
+            "The result will appear after completing a reaction.";
+
+    }
+
+    resetReaction();
+
+</script>
+
+</body>
+</html>

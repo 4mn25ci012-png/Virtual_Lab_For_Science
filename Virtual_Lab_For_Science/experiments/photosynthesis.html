@@ -1,0 +1,366 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photosynthesis | Virtual Lab</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    background: #f3f7ff;
+    color: #26334a;
+    font-family: Arial, sans-serif;
+}
+
+.lab-container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.lab-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.lab-header h1 { color: #27834c; }
+
+.simulation, .info-box, .theory-box {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(30,60,120,.09);
+    margin-bottom: 25px;
+}
+
+.simulation h2, .info-box h2, .theory-box h2 {
+    color: #27834c;
+    text-align: center;
+}
+
+.plant-scene {
+    min-height: 320px;
+    position: relative;
+    background: linear-gradient(#cceeff 0%, #eaf8ff 75%, #b9e2a1 75%);
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: end;
+}
+
+.sun {
+    position: absolute;
+    top: 25px;
+    left: 12%;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #ffdb4d;
+    box-shadow: 0 0 35px #ffc400;
+}
+
+.plant {
+    position: relative;
+    height: 210px;
+    width: 160px;
+    z-index: 2;
+}
+
+.stem {
+    position: absolute;
+    bottom: 0;
+    left: 77px;
+    width: 9px;
+    height: 155px;
+    background: #27834c;
+    border-radius: 10px;
+}
+
+.leaf {
+    position: absolute;
+    width: 75px;
+    height: 38px;
+    background: #36a853;
+    border-radius: 100% 0 100% 0;
+}
+
+.leaf.left {
+    left: 12px;
+    top: 65px;
+    transform: rotate(15deg);
+}
+
+.leaf.right {
+    right: 4px;
+    top: 105px;
+    transform: rotate(75deg);
+}
+
+.flow {
+    position: absolute;
+    font-size: 24px;
+    font-weight: bold;
+    animation: float 2s infinite alternate;
+}
+
+.sunlight { top: 105px; left: 15%; color: #d99500; }
+.water { bottom: 40px; left: 15%; color: #1689d2; }
+.co2 { top: 160px; right: 12%; color: #555; }
+.oxygen { top: 70px; right: 13%; color: #168d56; }
+
+@keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-12px); }
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.control {
+    background: #edf8f0;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.control label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.control input {
+    width: 100%;
+    cursor: pointer;
+}
+
+.value {
+    color: #27834c;
+    font-weight: bold;
+}
+
+.start-btn, .reset-btn {
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    margin: 12px 5px;
+    font-size: 15px;
+}
+
+.start-btn { background: #27834c; }
+.reset-btn { background: #3156c9; }
+
+.result {
+    background: #edf8f0;
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 15px;
+    line-height: 1.7;
+}
+
+.theory-box { line-height: 1.8; }
+.theory-box h3 { color: #27834c; }
+
+@media(max-width:650px) {
+    .controls { grid-template-columns: 1fr; }
+    .flow { font-size: 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="lab-container">
+
+<header class="lab-header">
+    <h1>🌱 Photosynthesis Experiment</h1>
+    <p>Discover how green plants use sunlight to prepare their food.</p>
+</header>
+
+<section class="simulation">
+
+<h2>Interactive Photosynthesis Simulation</h2>
+
+<div class="plant-scene">
+    <div class="sun"></div>
+
+    <div class="flow sunlight">☀ Light</div>
+    <div class="flow water">💧 Water</div>
+    <div class="flow co2">CO₂</div>
+    <div class="flow oxygen">O₂ ↑</div>
+
+    <div class="plant">
+        <div class="stem"></div>
+        <div class="leaf left"></div>
+        <div class="leaf right"></div>
+    </div>
+</div>
+
+<div class="controls">
+
+    <div class="control">
+        <label>☀ Sunlight Intensity: <span class="value" id="lightValue">70%</span></label>
+        <input type="range" id="light" min="0" max="100" value="70">
+    </div>
+
+    <div class="control">
+        <label>💧 Water Availability: <span class="value" id="waterValue">70%</span></label>
+        <input type="range" id="water" min="0" max="100" value="70">
+    </div>
+
+    <div class="control">
+        <label>🌫 Carbon Dioxide: <span class="value" id="co2Value">70%</span></label>
+        <input type="range" id="co2" min="0" max="100" value="70">
+    </div>
+
+    <div class="control">
+        <label>🌡 Temperature: <span class="value" id="tempValue">25°C</span></label>
+        <input type="range" id="temp" min="0" max="50" value="25">
+    </div>
+
+</div>
+
+<div style="text-align:center">
+    <button class="start-btn" onclick="calculate()">Calculate Photosynthesis</button>
+    <button class="reset-btn" onclick="resetExperiment()">Reset</button>
+</div>
+
+<div class="result" id="result">
+    <strong>Simulation Result:</strong>
+    <p>Adjust the conditions and click Calculate Photosynthesis.</p>
+</div>
+
+</section>
+
+<section class="info-box">
+    <h2>Photosynthesis Equation</h2>
+    <p style="text-align:center;font-size:20px">
+        6CO₂ + 6H₂O + Light Energy →
+        C₆H₁₂O₆ + 6O₂
+    </p>
+    <p style="text-align:center">
+        Carbon dioxide + Water + Light → Glucose + Oxygen
+    </p>
+</section>
+
+<section class="theory-box">
+
+<h2>🧪 Experiment Details</h2>
+
+<h3>Aim</h3>
+<p>To understand how sunlight, water, carbon dioxide and temperature affect photosynthesis.</p>
+
+<h3>Materials Required</h3>
+<p>Computer or mobile device, interactive simulation and observation notes.</p>
+
+<h3>Procedure</h3>
+<ol>
+<li>Open the photosynthesis simulation.</li>
+<li>Adjust sunlight, water and carbon dioxide levels.</li>
+<li>Change the temperature.</li>
+<li>Click Calculate Photosynthesis.</li>
+<li>Observe the estimated photosynthesis rate.</li>
+<li>Change one condition at a time and compare results.</li>
+</ol>
+
+<h3>Observation</h3>
+<p>Photosynthesis depends on several environmental conditions. A shortage of an essential factor can limit the rate of photosynthesis.</p>
+
+<h3>Result</h3>
+<p>The effects of different environmental conditions on photosynthesis were studied using the simulation.</p>
+
+<h3>Conclusion</h3>
+<p>Green plants use light energy to convert carbon dioxide and water into glucose and oxygen. Suitable environmental conditions support photosynthesis.</p>
+
+</section>
+</div>
+
+<script>
+const inputs = ["light", "water", "co2", "temp"];
+
+inputs.forEach(id => {
+    document.getElementById(id).addEventListener("input", updateValues);
+});
+
+function updateValues() {
+    document.getElementById("lightValue").textContent =
+        document.getElementById("light").value + "%";
+
+    document.getElementById("waterValue").textContent =
+        document.getElementById("water").value + "%";
+
+    document.getElementById("co2Value").textContent =
+        document.getElementById("co2").value + "%";
+
+    document.getElementById("tempValue").textContent =
+        document.getElementById("temp").value + "°C";
+}
+
+function calculate() {
+    const light = Number(document.getElementById("light").value);
+    const water = Number(document.getElementById("water").value);
+    const co2 = Number(document.getElementById("co2").value);
+    const temp = Number(document.getElementById("temp").value);
+
+    // Simplified educational model, not a measured biological rate.
+    let temperatureFactor = Math.max(0, 1 - Math.abs(temp - 25) / 25);
+
+    let rate = Math.round(
+        Math.min(light, water, co2) * temperatureFactor
+    );
+
+    let message;
+
+    if (rate === 0) {
+        message = "Photosynthesis is extremely low or stops in this simplified model. Check the available conditions.";
+    } else if (rate < 30) {
+        message = "Low photosynthesis rate. One or more conditions are limiting the process.";
+    } else if (rate < 65) {
+        message = "Moderate photosynthesis rate. The plant has suitable but not ideal conditions.";
+    } else {
+        message = "High photosynthesis rate in this educational model. Conditions are favourable.";
+    }
+
+    document.getElementById("result").innerHTML = `
+        <strong>🌿 Simulation Result</strong>
+        <h2 style="color:#27834c">${rate}%</h2>
+        <p><strong>Estimated relative photosynthesis rate</strong></p>
+        <p>${message}</p>
+        <p><strong>Limiting factor:</strong> ${
+            rate === 0 ? "At least one essential condition is unavailable or temperature is outside the model's active range." :
+            light <= water && light <= co2 ? "Sunlight" :
+            water <= co2 ? "Water" : "Carbon dioxide"
+        }</p>
+        <small>Note: This percentage is an illustrative classroom model, not a scientifically measured rate. Real photosynthesis depends on many additional factors.</small>
+    `;
+}
+
+function resetExperiment() {
+    document.getElementById("light").value = 70;
+    document.getElementById("water").value = 70;
+    document.getElementById("co2").value = 70;
+    document.getElementById("temp").value = 25;
+
+    updateValues();
+
+    document.getElementById("result").innerHTML = `
+        <strong>Simulation Result:</strong>
+        <p>Adjust the conditions and click Calculate Photosynthesis.</p>
+    `;
+}
+
+updateValues();
+</script>
+
+</body>
+</html>

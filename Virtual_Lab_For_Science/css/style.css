@@ -1,0 +1,382 @@
+
+/* ==============================
+   GLOBAL STYLING
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f4f9ff;
+    color: #142d4e;
+}
+
+
+/* ==============================
+   NAVIGATION BAR
+============================== */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #ffffff;
+    box-shadow: 0 4px 20px rgba(20, 70, 120, 0.06);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0878c9;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #425b76;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #08a6d9;
+}
+
+.nav-btn, .primary-btn {
+    background: linear-gradient(135deg, #0878c9, #08b4d9);
+    color: white;
+    padding: 13px 23px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(8, 120, 201, 0.18);
+}
+
+.nav-btn:hover, .primary-btn:hover {
+    background: linear-gradient(135deg, #075da3, #078bb5);
+    transform: translateY(-3px);
+}
+
+
+/* ==============================
+   HERO SECTION
+============================== */
+
+.hero {
+    min-height: 620px;
+    padding: 90px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    background: linear-gradient(
+        120deg,
+        #e5f4ff,
+        #ffffff,
+        #e7faff
+    );
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.tag, .section-heading span {
+    color: #0789c9;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 5vw, 65px);
+    line-height: 1.15;
+    margin: 22px 0;
+    color: #102e50;
+}
+
+.hero h1 span {
+    color: #0789c9;
+}
+
+.hero-content > p {
+    font-size: 17px;
+    color: #58718c;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 45px;
+    margin-top: 45px;
+}
+
+.hero-stats h2 {
+    color: #0789c9;
+    font-size: 28px;
+}
+
+.hero-stats p {
+    color: #71859b;
+    font-size: 13px;
+}
+
+
+/* ==============================
+   HERO VISUAL
+============================== */
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+}
+
+.science-circle {
+    width: 330px;
+    height: 330px;
+    background: linear-gradient(
+        135deg,
+        #cceaff,
+        #e3faff
+    );
+    border: 2px solid #d4f0ff;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: float 4s ease-in-out infinite;
+    box-shadow: 0 20px 60px rgba(8, 137, 201, 0.12);
+}
+
+.main-flask {
+    font-size: 115px;
+}
+
+.science-icon {
+    position: absolute;
+    font-size: 40px;
+    background: white;
+    padding: 15px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(8, 100, 160, 0.13);
+}
+
+.science-icon:nth-child(1) {
+    top: -10px;
+    left: 40%;
+}
+
+.science-icon:nth-child(2) {
+    right: -15px;
+    top: 35%;
+}
+
+.science-icon:nth-child(3) {
+    bottom: -10px;
+    left: 40%;
+}
+
+.science-icon:nth-child(4) {
+    left: -15px;
+    top: 35%;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+
+/* ==============================
+   SUBJECT SECTION
+============================== */
+
+.subjects {
+    padding: 85px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading h2 {
+    font-size: 36px;
+    margin: 15px 0;
+    color: #142d4e;
+}
+
+.section-heading p {
+    color: #71859b;
+}
+
+.subject-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.subject-card {
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(25, 85, 140, 0.07);
+    transition: 0.3s;
+    border: 1px solid #e1eff9;
+}
+
+.subject-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(8, 137, 201, 0.16);
+    border-color: #a8ddf7;
+}
+
+.subject-icon {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.subject-card h3 {
+    font-size: 25px;
+    margin-bottom: 15px;
+    color: #0878c9;
+}
+
+.subject-card p {
+    color: #71859b;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.subject-card a {
+    color: #0789c9;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.subject-card a:hover {
+    color: #08a6d9;
+}
+
+
+/* ==============================
+   ABOUT SECTION
+============================== */
+
+.about {
+    text-align: center;
+    padding: 75px 15%;
+    background: linear-gradient(
+        120deg,
+        #dff2ff,
+        #eafaff
+    );
+}
+
+.about h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #142d4e;
+}
+
+.about p {
+    color: #58718c;
+    line-height: 1.8;
+}
+
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+    padding: 25px;
+    text-align: center;
+    background: #102d4c;
+    color: #ffffff;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media(max-width: 900px) {
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-stats {
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .subject-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .hero-stats {
+        gap: 15px;
+    }
+
+    .science-circle {
+        width: 250px;
+        height: 250px;
+    }
+
+    .main-flask {
+        font-size: 85px;
+    }
+
+    .science-icon {
+        font-size: 28px;
+        padding: 10px;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+}

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plant Cell Structure | Virtual Lab</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #f3f7ff;
+    font-family: Arial, sans-serif;
+    color: #26334a;
+}
+
+.lab-container {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.lab-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.lab-header h1 {
+    color: #3156c9;
+    font-size: 34px;
+}
+
+.lab-header p {
+    color: #65728a;
+}
+
+.cell-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 25px;
+}
+
+.cell-box, .info-box, .theory-box {
+    background: white;
+    padding: 22px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(30, 60, 120, 0.09);
+}
+
+.cell-box h2, .info-box h2 {
+    text-align: center;
+    color: #3156c9;
+}
+
+.cell-diagram {
+    width: 100%;
+    max-width: 550px;
+    display: block;
+    margin: auto;
+}
+
+.organelle {
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.organelle:hover {
+    filter: brightness(1.15);
+    stroke: #243c9c;
+    stroke-width: 3;
+}
+
+.organelle.selected {
+    stroke: #ff8c00;
+    stroke-width: 5;
+}
+
+.info-box {
+    min-height: 320px;
+}
+
+.info-box h3 {
+    color: #3156c9;
+    font-size: 23px;
+}
+
+.info-box p {
+    line-height: 1.7;
+}
+
+.instruction {
+    background: #edf2ff;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+.reset-btn {
+    display: block;
+    margin: 15px auto 0;
+    padding: 11px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #3156c9;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.reset-btn:hover {
+    background: #203e9b;
+}
+
+.theory-box {
+    margin-top: 25px;
+    line-height: 1.8;
+}
+
+.theory-box h2 {
+    color: #3156c9;
+}
+
+.theory-box h3 {
+    color: #3156c9;
+    margin-bottom: 5px;
+}
+
+@media(max-width: 750px) {
+    .cell-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .lab-header h1 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="lab-container">
+
+    <div class="lab-header">
+        <h1>🌿 Plant Cell Structure</h1>
+        <p>Explore the different parts of a plant cell. Click on an organelle to learn its function!</p>
+    </div>
+
+    <div class="cell-layout">
+
+        <div class="cell-box">
+            <h2>Interactive Plant Cell</h2>
+
+            <svg class="cell-diagram" viewBox="0 0 600 450">
+
+                <!-- Cell wall -->
+                <rect class="organelle" data-name="Cell Wall"
+                    x="45" y="45" width="510" height="360"
+                    rx="65" fill="#b7e4a5" stroke="#398c43" stroke-width="12"/>
+
+                <!-- Cell membrane -->
+                <rect class="organelle" data-name="Cell Membrane"
+                    x="62" y="62" width="476" height="326"
+                    rx="53" fill="#d7f3c8" stroke="#66a85b" stroke-width="5"/>
+
+                <!-- Cytoplasm -->
+                <rect class="organelle" data-name="Cytoplasm"
+                    x="75" y="75" width="450" height="300"
+                    rx="42" fill="#e9f8d9" opacity="0.65"
+                    stroke="none"/>
+
+                <!-- Central Vacuole -->
+                <rect class="organelle" data-name="Central Vacuole"
+                    x="195" y="125" width="210" height="205"
+                    rx="35" fill="#a8d9f4" stroke="#438fc2" stroke-width="3"/>
+
+                <!-- Nucleus -->
+                <circle class="organelle" data-name="Nucleus"
+                    cx="145" cy="155" r="48"
+                    fill="#c4a5e8" stroke="#8055ad" stroke-width="3"/>
+
+                <circle cx="155" cy="150" r="15" fill="#8055ad"/>
+
+                <!-- Chloroplasts -->
+                <ellipse class="organelle" data-name="Chloroplast"
+                    cx="450" cy="125" rx="42" ry="22"
+                    fill="#62bd69" stroke="#287a36" stroke-width="3"/>
+
+                <path d="M420 125 Q450 110 480 125 M420 133 Q450 145 480 133"
+                    stroke="#287a36" stroke-width="3" fill="none"/>
+
+                <ellipse class="organelle" data-name="Chloroplast"
+                    cx="445" cy="330" rx="38" ry="20"
+                    fill="#62bd69" stroke="#287a36" stroke-width="3"/>
+
+                <path d="M418 330 Q445 315 472 330"
+                    stroke="#287a36" stroke-width="3" fill="none"/>
+
+                <!-- Mitochondria -->
+                <ellipse class="organelle" data-name="Mitochondrion"
+                    cx="115" cy="280" rx="42" ry="19"
+                    fill="#f6a36c" stroke="#d36b32" stroke-width="3"/>
+
+                <path d="M85 280 Q100 255 115 280 Q130 300 145 280"
+                    stroke="#a94d24" stroke-width="3" fill="none"/>
+
+                <!-- Endoplasmic reticulum -->
+                <path class="organelle" data-name="Endoplasmic Reticulum"
+                    d="M190 85 Q230 65 270 90 Q300 105 330 85"
+                    stroke="#db8a48" stroke-width="9"
+                    fill="none" stroke-linecap="round"/>
+
+                <path d="M190 100 Q230 80 270 105 Q300 120 330 100"
+                    stroke="#db8a48" stroke-width="7"
+                    fill="none" stroke-linecap="round"/>
+
+                <!-- Golgi body -->
+                <path class="organelle" data-name="Golgi Apparatus"
+                    d="M405 205 Q455 185 485 205
+                       M400 220 Q455 200 490 220
+                       M405 235 Q455 215 485 235
+                       M415 250 Q455 235 475 250"
+                    stroke="#b06ac8" stroke-width="8"
+                    fill="none" stroke-linecap="round"/>
+
+                <!-- Ribosomes -->
+                <g class="organelle" data-name="Ribosomes" fill="#444">
+                    <circle cx="180" cy="220" r="5"/>
+                    <circle cx="205" cy="230" r="5"/>
+                    <circle cx="175" cy="250" r="5"/>
+                    <circle cx="350" cy="95" r="5"/>
+                    <circle cx="365" cy="110" r="5"/>
+                    <circle cx="165" cy="315" r="5"/>
+                </g>
+
+            </svg>
+
+            <p style="text-align:center;color:#65728a;">
+                👆 Click on any coloured organelle to explore it.
+            </p>
+        </div>
+
+        <div class="info-box">
+            <h2>🔬 Organelle Information</h2>
+
+            <div id="organelleInfo">
+                <h3>Welcome to the Plant Cell Lab!</h3>
+                <p>Select any part of the plant cell diagram to discover its name and function.</p>
+
+                <div class="instruction">
+                    <strong>Activity:</strong><br>
+                    Identify the cell wall, nucleus, chloroplast, vacuole and other organelles.
+                </div>
+            </div>
+
+            <button class="reset-btn" onclick="resetSelection()">
+                Reset Selection
+            </button>
+        </div>
+
+    </div>
+
+    <div class="theory-box">
+
+        <h2>🧪 Experiment Details</h2>
+
+        <h3>Aim</h3>
+        <p>To study the structure and functions of different organelles present in a plant cell.</p>
+
+        <h3>Materials Required</h3>
+        <p>Computer or mobile device, interactive plant cell simulation and observation notes.</p>
+
+        <h3>Procedure</h3>
+        <ol>
+            <li>Open the interactive plant cell diagram.</li>
+            <li>Click on different cell organelles.</li>
+            <li>Read the information displayed for each organelle.</li>
+            <li>Identify the structure and function of each part.</li>
+            <li>Record your observations.</li>
+        </ol>
+
+        <h3>Observation</h3>
+        <p>A plant cell contains several organelles. Each organelle performs a specific function necessary for the survival of the cell.</p>
+
+        <h3>Result</h3>
+        <p>The structure and functions of the major organelles of a plant cell were studied successfully.</p>
+
+        <h3>Conclusion</h3>
+        <p>Plant cells contain specialised organelles such as chloroplasts, a large central vacuole and a cell wall. These structures help the plant cell perform its essential activities.</p>
+
+    </div>
+
+</div>
+
+<script>
+const organelleDetails = {
+    "Cell Wall": {
+        description: "The cell wall is the rigid outer covering of a plant cell. It is mainly made of cellulose.",
+        function: "Provides protection, support and shape to the plant cell."
+    },
+
+    "Cell Membrane": {
+        description: "The cell membrane is a thin, selectively permeable layer located inside the cell wall.",
+        function: "Controls the movement of substances into and out of the cell."
+    },
+
+    "Cytoplasm": {
+        description: "Cytoplasm is the jelly-like substance present inside the cell.",
+        function: "Holds the organelles and is the site of many chemical reactions."
+    },
+
+    "Nucleus": {
+        description: "The nucleus is a membrane-bound organelle that contains genetic material called DNA.",
+        function: "Controls cell activities and stores genetic information."
+    },
+
+    "Chloroplast": {
+        description: "Chloroplasts are green organelles containing the pigment chlorophyll.",
+        function: "Capture sunlight and carry out photosynthesis."
+    },
+
+    "Central Vacuole": {
+        description: "The central vacuole is a large, fluid-filled storage compartment in plant cells.",
+        function: "Stores water and other substances and helps maintain cell pressure."
+    },
+
+    "Mitochondrion": {
+        description: "Mitochondria are organelles where cellular respiration takes place.",
+        function: "Release usable energy for cellular activities."
+    },
+
+    "Endoplasmic Reticulum": {
+        description: "The endoplasmic reticulum is a network of membranes inside the cell.",
+        function: "Helps produce and transport proteins and lipids."
+    },
+
+    "Golgi Apparatus": {
+        description: "The Golgi apparatus is a group of flattened membrane-bound sacs.",
+        function: "Modifies, sorts and packages proteins and other materials."
+    },
+
+    "Ribosomes": {
+        description: "Ribosomes are tiny structures found freely in the cytoplasm or attached to rough ER.",
+        function: "Make proteins."
+    }
+};
+
+const organelles = document.querySelectorAll(".organelle");
+const info = document.getElementById("organelleInfo");
+
+organelles.forEach(organelle => {
+    organelle.addEventListener("click", () => {
+        const name = organelle.dataset.name;
+        const details = organelleDetails[name];
+
+        document.querySelectorAll(".organelle").forEach(item => {
+            item.classList.remove("selected");
+        });
+
+        document.querySelectorAll(".organelle[data-name='" + name + "']")
+            .forEach(item => item.classList.add("selected"));
+
+        info.innerHTML = `
+            <h3>🌱 ${name}</h3>
+            <p>${details.description}</p>
+
+            <div class="instruction">
+                <strong>Function:</strong><br>
+                ${details.function}
+            </div>
+        `;
+    });
+});
+
+function resetSelection() {
+    document.querySelectorAll(".organelle").forEach(item => {
+        item.classList.remove("selected");
+    });
+
+    info.innerHTML = `
+        <h3>Welcome to the Plant Cell Lab!</h3>
+        <p>Select any part of the plant cell diagram to discover its name and function.</p>
+
+        <div class="instruction">
+            <strong>Activity:</strong><br>
+            Identify the cell wall, nucleus, chloroplast, vacuole and other organelles.
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>

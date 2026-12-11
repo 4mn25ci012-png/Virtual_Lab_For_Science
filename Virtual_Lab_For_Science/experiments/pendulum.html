@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Pendulum | Virtual Lab</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+body {
+    background: #f4f3ff;
+    font-family: Arial, sans-serif;
+}
+
+.lab {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.heading h1 {
+    color: #5145cd;
+    font-size: 36px;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #0001;
+    margin-bottom: 25px;
+}
+
+.simulation {
+    background: #151b38;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+svg {
+    width: 100%;
+    display: block;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #6255df;
+}
+
+.value {
+    font-size: 22px;
+    color: #5145cd;
+    font-weight: bold;
+}
+
+button {
+    background: #6255df;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 10px 8px 0 0;
+}
+
+button:hover {
+    background: #4135b5;
+}
+
+.result {
+    background: #eeedff;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.details {
+    line-height: 1.8;
+}
+
+@media(max-width:700px) {
+    .controls {
+        grid-template-columns: 1fr;
+    }
+
+    .heading h1 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="lab">
+
+    <div class="heading">
+        <h1>Simple Pendulum</h1>
+        <p>Explore oscillations and understand the time period of a pendulum.</p>
+    </div>
+
+    <div class="panel">
+
+        <h2>🔬 Virtual Pendulum Simulation</h2>
+
+        <div class="simulation">
+
+            <svg id="pendulum" viewBox="0 0 700 450">
+
+                <line x1="180" y1="55" x2="520" y2="55"
+                stroke="#ffffff" stroke-width="8"
+                stroke-linecap="round"/>
+
+                <circle cx="350" cy="55" r="10" fill="#ffcc80"/>
+
+                <line id="string"
+                x1="350" y1="55" x2="350" y2="300"
+                stroke="#ffffff" stroke-width="3"/>
+
+                <circle id="bob"
+                cx="350" cy="300" r="23"
+                fill="#ff9800" stroke="#ffffff" stroke-width="3"/>
+
+                <line x1="350" y1="55" x2="350" y2="370"
+                stroke="#ffffff" stroke-dasharray="6,7"
+                opacity="0.4"/>
+
+                <text x="365" y="85" fill="white" font-size="15">
+                    Mean Position
+                </text>
+
+                <text x="350" y="420" text-anchor="middle"
+                fill="white" font-size="16">
+                    Simple Pendulum
+                </text>
+
+            </svg>
+
+        </div>
+
+        <button onclick="startPendulum()">▶ Start</button>
+        <button onclick="pausePendulum()">⏸ Pause</button>
+        <button onclick="resetPendulum()">↻ Reset</button>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>🎛️ Experiment Controls</h2>
+
+        <div class="controls">
+
+            <div>
+                <label>String Length</label>
+
+                <input type="range" id="length"
+                min="20" max="150" value="100">
+
+                <p class="value">
+                    <span id="lengthValue">100</span> cm
+                </p>
+            </div>
+
+            <div>
+                <label>Initial Angle</label>
+
+                <input type="range" id="angle"
+                min="5" max="30" value="20">
+
+                <p class="value">
+                    <span id="angleValue">20</span>°
+                </p>
+            </div>
+
+            <div>
+                <label>Gravity</label>
+
+                <input type="range" id="gravity"
+                min="1" max="20" step="0.1" value="9.8">
+
+                <p class="value">
+                    <span id="gravityValue">9.8</span> m/s²
+                </p>
+            </div>
+
+        </div>
+
+        <div class="result">
+
+            <h2>📊 Live Results</h2>
+
+            <p>String Length: <b id="lengthResult">100 cm</b></p>
+
+            <p>Gravity: <b id="gravityResult">9.8 m/s²</b></p>
+
+            <p>Time Period: <b id="periodResult">2.01 seconds</b></p>
+
+            <p>Frequency: <b id="frequencyResult">0.50 Hz</b></p>
+
+            <h3 style="margin-top:15px;">Formula</h3>
+
+            <h2>T = 2π√(L/g)</h2>
+
+        </div>
+
+    </div>
+
+    <div class="panel details">
+
+        <h2>📘 Experiment Details</h2>
+
+        <h3>Aim</h3>
+        <p>To study the oscillatory motion of a simple pendulum.</p>
+
+        <h3>Required Materials</h3>
+        <p>String, small bob, support stand and stopwatch (virtual simulation).</p>
+
+        <h3>Procedure</h3>
+
+        <ol>
+            <li>Set the length of the pendulum.</li>
+            <li>Choose the initial angle.</li>
+            <li>Start the pendulum animation.</li>
+            <li>Observe the swinging motion.</li>
+            <li>Change the length and compare the time period.</li>
+        </ol>
+
+        <h3>Observation</h3>
+        <p id="observation">The pendulum swings periodically.</p>
+
+        <h3>Result</h3>
+        <p id="finalResult">The time period is calculated automatically.</p>
+
+        <h3>Conclusion</h3>
+        <p>The time period increases when the length of the pendulum increases. It decreases when gravitational acceleration increases.</p>
+
+    </div>
+
+</div>
+
+<script>
+
+const lengthInput = document.getElementById("length");
+const angleInput = document.getElementById("angle");
+const gravityInput = document.getElementById("gravity");
+
+const bob = document.getElementById("bob");
+const string = document.getElementById("string");
+
+let running = false;
+let animationId = null;
+let startTime = null;
+let elapsedTime = 0;
+
+function calculateResults() {
+
+    const L = Number(lengthInput.value) / 100;
+    const g = Number(gravityInput.value);
+
+    const period = 2 * Math.PI * Math.sqrt(L / g);
+    const frequency = 1 / period;
+
+    document.getElementById("lengthValue").textContent = lengthInput.value;
+    document.getElementById("angleValue").textContent = angleInput.value;
+    document.getElementById("gravityValue").textContent = g.toFixed(1);
+
+    document.getElementById("lengthResult").textContent = lengthInput.value + " cm";
+    document.getElementById("gravityResult").textContent = g.toFixed(1) + " m/s²";
+
+    document.getElementById("periodResult").textContent = period.toFixed(2) + " seconds";
+    document.getElementById("frequencyResult").textContent = frequency.toFixed(2) + " Hz";
+
+    document.getElementById("observation").textContent =
+        "The pendulum has a time period of " + period.toFixed(2) +
+        " seconds for a length of " + lengthInput.value + " cm.";
+
+    document.getElementById("finalResult").textContent =
+        "The calculated time period is " + period.toFixed(2) +
+        " seconds and frequency is " + frequency.toFixed(2) + " Hz.";
+}
+
+function drawPendulum(time) {
+
+    const L = Number(lengthInput.value);
+    const g = Number(gravityInput.value);
+
+    const lengthPixels = L * 2;
+
+    const angle = Number(angleInput.value) * Math.PI / 180;
+
+    const period = 2 * Math.PI * Math.sqrt((L / 100) / g);
+
+    const theta = angle * Math.cos(2 * Math.PI * time / period);
+
+    const x = 350 + lengthPixels * Math.sin(theta);
+    const y = 55 + lengthPixels * Math.cos(theta);
+
+    string.setAttribute("x2", x);
+    string.setAttribute("y2", y);
+
+    bob.setAttribute("cx", x);
+    bob.setAttribute("cy", y);
+}
+
+function animate(timestamp) {
+
+    if (!running) return;
+
+    if (startTime === null) {
+        startTime = timestamp - elapsedTime * 1000;
+    }
+
+    elapsedTime = (timestamp - startTime) / 1000;
+
+    drawPendulum(elapsedTime);
+
+    animationId = requestAnimationFrame(animate);
+}
+
+function startPendulum() {
+
+    if (running) return;
+
+    running = true;
+    startTime = null;
+
+    animationId = requestAnimationFrame(animate);
+}
+
+function pausePendulum() {
+
+    running = false;
+
+    if (animationId !== null) {
+        cancelAnimationFrame(animationId);
+    }
+}
+
+function resetPendulum() {
+
+    pausePendulum();
+
+    elapsedTime = 0;
+    startTime = null;
+
+    drawPendulum(0);
+}
+
+[lengthInput, angleInput, gravityInput].forEach(input => {
+
+    input.addEventListener("input", () => {
+
+        calculateResults();
+
+        if (!running) {
+            drawPendulum(0);
+        }
+
+    });
+
+});
+
+calculateResults();
+drawPendulum(0);
+
+</script>
+
+</body>
+</html>

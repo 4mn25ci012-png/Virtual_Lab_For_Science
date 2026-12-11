@@ -1,0 +1,359 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animal Cell Structure | Virtual Lab</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    background: #f3f7ff;
+    color: #26334a;
+    font-family: Arial, sans-serif;
+}
+
+.lab-container {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.lab-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.lab-header h1 { color: #3156c9; }
+
+.cell-layout {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 25px;
+}
+
+.cell-box, .info-box, .theory-box {
+    background: white;
+    padding: 22px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(30,60,120,.09);
+}
+
+.cell-box h2, .info-box h2 {
+    text-align: center;
+    color: #3156c9;
+}
+
+.cell-diagram {
+    width: 100%;
+    max-width: 550px;
+    display: block;
+    margin: auto;
+}
+
+.organelle {
+    cursor: pointer;
+    transition: .2s;
+}
+
+.organelle:hover {
+    filter: brightness(1.15);
+    stroke: #243c9c;
+    stroke-width: 4;
+}
+
+.organelle.selected {
+    stroke: #ff8c00;
+    stroke-width: 5;
+}
+
+.info-box { min-height: 320px; }
+
+.info-box h3 {
+    color: #3156c9;
+    font-size: 23px;
+}
+
+.info-box p { line-height: 1.7; }
+
+.instruction {
+    background: #edf2ff;
+    padding: 12px;
+    border-radius: 10px;
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+.reset-btn {
+    display: block;
+    margin: 15px auto 0;
+    padding: 11px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #3156c9;
+    color: white;
+    cursor: pointer;
+}
+
+.theory-box {
+    margin-top: 25px;
+    line-height: 1.8;
+}
+
+.theory-box h2, .theory-box h3 { color: #3156c9; }
+
+@media(max-width:750px) {
+    .cell-layout { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="lab-container">
+
+<header class="lab-header">
+    <h1>🔬 Animal Cell Structure</h1>
+    <p>Explore the different organelles of an animal cell. Click on each part to learn its function!</p>
+</header>
+
+<div class="cell-layout">
+
+<div class="cell-box">
+<h2>Interactive Animal Cell</h2>
+
+<svg class="cell-diagram" viewBox="0 0 600 450">
+
+<!-- Cell membrane -->
+<ellipse class="organelle" data-name="Cell Membrane"
+cx="300" cy="225" rx="250" ry="180"
+fill="#f5d5a5" stroke="#c68b45" stroke-width="8"/>
+
+<!-- Cytoplasm -->
+<ellipse class="organelle" data-name="Cytoplasm"
+cx="300" cy="225" rx="235" ry="165"
+fill="#fff0d5" opacity=".6" stroke="none"/>
+
+<!-- Nucleus -->
+<circle class="organelle" data-name="Nucleus"
+cx="270" cy="205" r="65"
+fill="#c5a3e8" stroke="#8153b0" stroke-width="4"/>
+
+<!-- Nucleolus -->
+<circle class="organelle" data-name="Nucleolus"
+cx="280" cy="205" r="22"
+fill="#7544a1"/>
+
+<!-- Mitochondria -->
+<ellipse class="organelle" data-name="Mitochondrion"
+cx="130" cy="140" rx="45" ry="22"
+fill="#f5a16c" stroke="#c65b32" stroke-width="3"/>
+
+<path d="M95 140 Q110 115 125 140 Q140 165 165 140"
+stroke="#a64a25" stroke-width="3" fill="none"/>
+
+<ellipse class="organelle" data-name="Mitochondrion"
+cx="430" cy="300" rx="45" ry="22"
+fill="#f5a16c" stroke="#c65b32" stroke-width="3"/>
+
+<path d="M395 300 Q410 275 425 300 Q440 325 465 300"
+stroke="#a64a25" stroke-width="3" fill="none"/>
+
+<!-- Rough ER -->
+<path class="organelle" data-name="Rough Endoplasmic Reticulum"
+d="M190 110 Q220 80 250 115 Q280 145 310 115"
+stroke="#478ac9" stroke-width="9" fill="none"/>
+
+<path d="M190 125 Q220 95 250 130 Q280 160 310 130"
+stroke="#478ac9" stroke-width="7" fill="none"/>
+
+<!-- Smooth ER -->
+<path class="organelle" data-name="Smooth Endoplasmic Reticulum"
+d="M350 115 Q390 90 420 125 Q450 155 475 130"
+stroke="#63b5a5" stroke-width="8" fill="none"/>
+
+<!-- Golgi apparatus -->
+<g class="organelle" data-name="Golgi Apparatus"
+stroke="#b16ac8" stroke-width="9" fill="none" stroke-linecap="round">
+<path d="M365 195 Q405 175 445 195"/>
+<path d="M360 215 Q405 195 450 215"/>
+<path d="M365 235 Q405 215 445 235"/>
+<path d="M375 255 Q405 240 435 255"/>
+</g>
+
+<!-- Lysosome -->
+<circle class="organelle" data-name="Lysosome"
+cx="155" cy="290" r="25"
+fill="#e8a4b5" stroke="#b44d70" stroke-width="3"/>
+
+<!-- Small vacuole -->
+<circle class="organelle" data-name="Vacuole"
+cx="350" cy="330" r="25"
+fill="#a8d9ef" stroke="#438fc2" stroke-width="3"/>
+
+<!-- Centrioles -->
+<g class="organelle" data-name="Centrioles"
+stroke="#d28b3e" stroke-width="9" stroke-linecap="round">
+<path d="M190 330 L220 300"/>
+<path d="M195 300 L225 330"/>
+</g>
+
+<!-- Ribosomes -->
+<g class="organelle" data-name="Ribosomes" fill="#333">
+<circle cx="340" cy="130" r="5"/>
+<circle cx="355" cy="145" r="5"/>
+<circle cx="380" cy="155" r="5"/>
+<circle cx="240" cy="315" r="5"/>
+<circle cx="255" cy="330" r="5"/>
+<circle cx="290" cy="300" r="5"/>
+</g>
+
+</svg>
+
+<p style="text-align:center;color:#65728a">
+👆 Click on any coloured part to explore it.
+</p>
+</div>
+
+<div class="info-box">
+<h2>🧬 Organelle Information</h2>
+
+<div id="organelleInfo">
+<h3>Welcome to the Animal Cell Lab!</h3>
+<p>Select an organelle in the diagram to learn about its structure and function.</p>
+
+<div class="instruction">
+<strong>Activity:</strong><br>
+Identify the nucleus, mitochondria, Golgi apparatus and other organelles.
+</div>
+</div>
+
+<button class="reset-btn" onclick="resetSelection()">Reset Selection</button>
+</div>
+
+</div>
+
+<div class="theory-box">
+
+<h2>🧪 Experiment Details</h2>
+
+<h3>Aim</h3>
+<p>To study the structure and functions of different organelles present in an animal cell.</p>
+
+<h3>Materials Required</h3>
+<p>Computer or mobile device, interactive animal cell simulation and observation notes.</p>
+
+<h3>Procedure</h3>
+<ol>
+<li>Open the animal cell diagram.</li>
+<li>Click on each organelle.</li>
+<li>Read its description and function.</li>
+<li>Identify the different parts of the animal cell.</li>
+<li>Record your observations.</li>
+</ol>
+
+<h3>Observation</h3>
+<p>An animal cell contains several specialised organelles that perform different functions.</p>
+
+<h3>Result</h3>
+<p>The major organelles of an animal cell and their functions were studied successfully.</p>
+
+<h3>Conclusion</h3>
+<p>Each organelle performs a specific role, helping the animal cell maintain its activities and survive.</p>
+
+</div>
+</div>
+
+<script>
+const organelleDetails = {
+"Cell Membrane": {
+description: "The cell membrane is a thin, flexible outer boundary of an animal cell.",
+function: "Controls the movement of substances into and out of the cell."
+},
+"Cytoplasm": {
+description: "Cytoplasm is the jelly-like substance inside the cell.",
+function: "Holds the organelles and supports many cellular chemical reactions."
+},
+"Nucleus": {
+description: "The nucleus contains DNA and is surrounded by a nuclear membrane.",
+function: "Controls cell activities and stores genetic information."
+},
+"Nucleolus": {
+description: "The nucleolus is a dense region inside the nucleus.",
+function: "Helps produce ribosomal components."
+},
+"Mitochondrion": {
+description: "Mitochondria are membrane-bound organelles.",
+function: "Produce most of the usable energy through cellular respiration."
+},
+"Rough Endoplasmic Reticulum": {
+description: "Rough ER is a network of membranes with ribosomes attached.",
+function: "Helps produce and transport proteins."
+},
+"Smooth Endoplasmic Reticulum": {
+description: "Smooth ER is a membrane network without attached ribosomes.",
+function: "Helps produce lipids and supports detoxification."
+},
+"Golgi Apparatus": {
+description: "The Golgi apparatus consists of flattened membrane-bound sacs.",
+function: "Modifies, sorts and packages proteins and lipids."
+},
+"Lysosome": {
+description: "Lysosomes are small membrane-bound sacs containing digestive enzymes.",
+function: "Break down waste materials and worn-out cell components."
+},
+"Vacuole": {
+description: "Animal cells may contain small membrane-bound storage vesicles and vacuoles.",
+function: "Store and transport water, nutrients and waste materials."
+},
+"Centrioles": {
+description: "Centrioles are cylindrical structures commonly found in animal cells.",
+function: "Help organise microtubules during cell division."
+},
+"Ribosomes": {
+description: "Ribosomes are tiny structures found freely in the cytoplasm or attached to rough ER.",
+function: "Make proteins."
+}
+};
+
+document.querySelectorAll(".organelle").forEach(part => {
+part.addEventListener("click", () => {
+const name = part.dataset.name;
+const details = organelleDetails[name];
+
+document.querySelectorAll(".organelle").forEach(item => {
+item.classList.remove("selected");
+});
+
+document.querySelectorAll(".organelle[data-name='" + name + "']")
+.forEach(item => item.classList.add("selected"));
+
+document.getElementById("organelleInfo").innerHTML = `
+<h3>🔬 ${name}</h3>
+<p>${details.description}</p>
+<div class="instruction">
+<strong>Function:</strong><br>${details.function}
+</div>`;
+});
+});
+
+function resetSelection() {
+document.querySelectorAll(".organelle").forEach(item => {
+item.classList.remove("selected");
+});
+
+document.getElementById("organelleInfo").innerHTML = `
+<h3>Welcome to the Animal Cell Lab!</h3>
+<p>Select an organelle in the diagram to learn about its structure and function.</p>
+<div class="instruction">
+<strong>Activity:</strong><br>
+Identify the nucleus, mitochondria, Golgi apparatus and other organelles.
+</div>`;
+}
+</script>
+
+</body>
+</html>

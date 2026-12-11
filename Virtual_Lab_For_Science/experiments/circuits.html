@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Series and Parallel Circuits - Virtual Lab</title>
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .experiment-container {
+            max-width: 1050px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .experiment-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .experiment-header h1 {
+            color: #3156c8;
+            font-size: 32px;
+        }
+
+        .experiment-card {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .circuit-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            background: #3156c8;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #203c96;
+        }
+
+        button.active {
+            background: #16a36a;
+        }
+
+        .circuit-diagram {
+            text-align: center;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        svg {
+            width: 100%;
+            max-width: 650px;
+            height: auto;
+        }
+
+        .wire {
+            stroke: #333;
+            stroke-width: 4;
+            fill: none;
+        }
+
+        .resistor {
+            fill: #ffe29a;
+            stroke: #333;
+            stroke-width: 2;
+        }
+
+        .battery {
+            stroke: #3156c8;
+            stroke-width: 5;
+        }
+
+        .control-group {
+            margin: 20px 0;
+        }
+
+        .control-group input {
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+        }
+
+        .result-box {
+            background: #edf2ff;
+            padding: 20px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .result-box h3 {
+            color: #3156c8;
+            font-size: 15px;
+        }
+
+        .result-box p {
+            font-size: 23px;
+            font-weight: bold;
+            margin: 10px 0 0;
+        }
+
+        .experiment-card h2 {
+            color: #3156c8;
+            margin-bottom: 15px;
+        }
+
+        .observation {
+            background: #e9f8ef;
+            padding: 18px;
+            border-radius: 10px;
+            line-height: 1.7;
+        }
+
+        @media(max-width: 600px) {
+            .experiment-container {
+                padding: 12px;
+            }
+
+            .experiment-header h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="experiment-container">
+
+    <div class="experiment-header">
+        <h1>Series and Parallel Circuits</h1>
+        <p>Explore how electric current flows through different circuit connections.</p>
+    </div>
+
+    <div class="experiment-card">
+        <h2>Select Circuit Type</h2>
+
+        <div class="circuit-buttons">
+            <button id="seriesBtn" class="active" onclick="selectCircuit('series')">
+                Series Circuit
+            </button>
+
+            <button id="parallelBtn" onclick="selectCircuit('parallel')">
+                Parallel Circuit
+            </button>
+        </div>
+
+        <div class="circuit-diagram">
+            <svg id="circuitSVG" viewBox="0 0 600 330">
+                <!-- Circuit is drawn using JavaScript -->
+            </svg>
+        </div>
+
+        <p id="circuitDescription" style="text-align:center;">
+            In a series circuit, components are connected one after another.
+        </p>
+    </div>
+
+    <div class="experiment-card">
+        <h2>Experiment Controls</h2>
+
+        <div class="control-group">
+            <label>Battery Voltage: <strong id="voltageValue">12 V</strong></label>
+            <input type="range" id="voltage" min="1" max="24" value="12">
+        </div>
+
+        <div class="control-group">
+            <label>Resistor 1: <strong id="r1Value">10 Ω</strong></label>
+            <input type="range" id="r1" min="1" max="100" value="10">
+        </div>
+
+        <div class="control-group">
+            <label>Resistor 2: <strong id="r2Value">20 Ω</strong></label>
+            <input type="range" id="r2" min="1" max="100" value="20">
+        </div>
+    </div>
+
+    <div class="experiment-card">
+        <h2>Live Results</h2>
+
+        <div class="results-grid">
+
+            <div class="result-box">
+                <h3>Total Resistance</h3>
+                <p id="totalResistance">30 Ω</p>
+            </div>
+
+            <div class="result-box">
+                <h3>Total Current</h3>
+                <p id="totalCurrent">0.40 A</p>
+            </div>
+
+            <div class="result-box">
+                <h3>Voltage Across R1</h3>
+                <p id="voltageR1">4 V</p>
+            </div>
+
+            <div class="result-box">
+                <h3>Voltage Across R2</h3>
+                <p id="voltageR2">8 V</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="experiment-card">
+        <h2>Observation</h2>
+        <div class="observation" id="observation">
+            The circuit is operating in series mode.
+        </div>
+    </div>
+
+    <div class="experiment-card">
+        <h2>Experiment Details</h2>
+
+        <h3>Aim</h3>
+        <p>To study the differences between series and parallel electrical circuits.</p>
+
+        <h3>Materials Required</h3>
+        <p>Battery, connecting wires, two resistors and a virtual circuit simulator.</p>
+
+        <h3>Procedure</h3>
+        <ol>
+            <li>Select the series circuit.</li>
+            <li>Adjust the battery voltage and resistor values.</li>
+            <li>Observe the total resistance and current.</li>
+            <li>Switch to the parallel circuit.</li>
+            <li>Compare the calculated results.</li>
+        </ol>
+
+        <h3>Result</h3>
+        <p id="finalResult">
+            The series circuit has a total resistance equal to the sum of its resistors.
+        </p>
+
+        <h3>Conclusion</h3>
+        <p>Series and parallel circuits have different resistance and current characteristics.</p>
+    </div>
+
+    <div style="text-align:center; margin:30px;">
+        <button onclick="resetExperiment()">Reset Experiment</button>
+        <br><br>
+        <a href="../physics.html">← Back to Physics Experiments</a>
+    </div>
+
+</div>
+
+<script>
+    let circuitType = "series";
+
+    const voltage = document.getElementById("voltage");
+    const r1 = document.getElementById("r1");
+    const r2 = document.getElementById("r2");
+
+    function selectCircuit(type) {
+        circuitType = type;
+
+        document.getElementById("seriesBtn").classList.toggle(
+            "active", type === "series"
+        );
+
+        document.getElementById("parallelBtn").classList.toggle(
+            "active", type === "parallel"
+        );
+
+        updateExperiment();
+    }
+
+    function drawCircuit() {
+        const svg = document.getElementById("circuitSVG");
+
+        if (circuitType === "series") {
+            svg.innerHTML = `
+                <path class="wire" d="M100 80 H220 M300 80 H380 M460 80 H500 V250 H100 V80"/>
+                <path class="wire" d="M220 80 L220 80"/>
+                <rect class="resistor" x="220" y="62" width="80" height="36" rx="5"/>
+                <rect class="resistor" x="380" y="62" width="80" height="36" rx="5"/>
+                <text x="260" y="48" text-anchor="middle" font-size="16">R1</text>
+                <text x="420" y="48" text-anchor="middle" font-size="16">R2</text>
+                <path class="battery" d="M80 145 V185 M100 135 V195"/>
+                <text x="55" y="125" font-size="16">+</text>
+                <text x="55" y="210" font-size="16">−</text>
+                <text x="300" y="290" text-anchor="middle" font-size="18">SERIES CIRCUIT</text>
+            `;
+        } else {
+            svg.innerHTML = `
+                <path class="wire" d="M100 80 H180 V80 H500 V250 H100 V80"/>
+                <path class="wire" d="M180 80 V145 H260 M340 145 H420 V80"/>
+                <path class="wire" d="M180 80 V215 H260 M340 215 H420 V80"/>
+                <rect class="resistor" x="260" y="127" width="80" height="36" rx="5"/>
+                <rect class="resistor" x="260" y="197" width="80" height="36" rx="5"/>
+                <text x="300" y="115" text-anchor="middle" font-size="16">R1</text>
+                <text x="300" y="185" text-anchor="middle" font-size="16">R2</text>
+                <path class="battery" d="M80 145 V185 M100 135 V195"/>
+                <text x="55" y="125" font-size="16">+</text>
+                <text x="55" y="210" font-size="16">−</text>
+                <text x="300" y="290" text-anchor="middle" font-size="18">PARALLEL CIRCUIT</text>
+            `;
+        }
+    }
+
+    function updateExperiment() {
+        const V = Number(voltage.value);
+        const R1 = Number(r1.value);
+        const R2 = Number(r2.value);
+
+        let totalR, totalI, v1, v2;
+
+        if (circuitType === "series") {
+            totalR = R1 + R2;
+            totalI = V / totalR;
+            v1 = totalI * R1;
+            v2 = totalI * R2;
+
+            document.getElementById("circuitDescription").textContent =
+                "In a series circuit, the same current flows through both resistors.";
+
+            document.getElementById("observation").textContent =
+                `Series circuit: Total resistance = ${totalR.toFixed(2)} Ω. ` +
+                `The same current (${totalI.toFixed(2)} A) flows through both resistors. ` +
+                `The supply voltage is divided across the two resistors.`;
+
+            document.getElementById("finalResult").textContent =
+                `The total series resistance is ${totalR.toFixed(2)} Ω. ` +
+                `The current flowing through the circuit is ${totalI.toFixed(2)} A.`;
+
+        } else {
+            totalR = (R1 * R2) / (R1 + R2);
+            totalI = V / totalR;
+            v1 = V;
+            v2 = V;
+
+            document.getElementById("circuitDescription").textContent =
+                "In a parallel circuit, each resistor is connected across the same supply voltage.";
+
+            document.getElementById("observation").textContent =
+                `Parallel circuit: Total resistance = ${totalR.toFixed(2)} Ω. ` +
+                `Each resistor receives ${V.toFixed(2)} V. ` +
+                `Current through R1 = ${(V / R1).toFixed(2)} A. ` +
+                `Current through R2 = ${(V / R2).toFixed(2)} A. ` +
+                `The total current is ${totalI.toFixed(2)} A.`;
+
+            document.getElementById("finalResult").textContent =
+                `The total parallel resistance is ${totalR.toFixed(2)} Ω. ` +
+                `The supply current is ${totalI.toFixed(2)} A.`;
+        }
+
+        document.getElementById("voltageValue").textContent = V + " V";
+        document.getElementById("r1Value").textContent = R1 + " Ω";
+        document.getElementById("r2Value").textContent = R2 + " Ω";
+
+        document.getElementById("totalResistance").textContent =
+            totalR.toFixed(2) + " Ω";
+
+        document.getElementById("totalCurrent").textContent =
+            totalI.toFixed(2) + " A";
+
+        document.getElementById("voltageR1").textContent =
+            v1.toFixed(2) + " V";
+
+        document.getElementById("voltageR2").textContent =
+            v2.toFixed(2) + " V";
+
+        drawCircuit();
+    }
+
+    function resetExperiment() {
+        voltage.value = 12;
+        r1.value = 10;
+        r2.value = 20;
+        selectCircuit("series");
+    }
+
+    voltage.addEventListener("input", updateExperiment);
+    r1.addEventListener("input", updateExperiment);
+    r2.addEventListener("input", updateExperiment);
+
+    updateExperiment();
+</script>
+
+</body>
+</html>

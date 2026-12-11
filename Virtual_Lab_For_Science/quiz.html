@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science Quiz | Virtual Lab</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: #f3f7ff;
+    font-family: Arial, sans-serif;
+    color: #26334a;
+}
+
+.quiz-container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.quiz-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.quiz-header h1 {
+    color: #3156c9;
+}
+
+.quiz-card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(30,60,120,.09);
+    margin-bottom: 20px;
+}
+
+.subject-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.subject-btn {
+    border: none;
+    padding: 22px 10px;
+    border-radius: 12px;
+    background: #edf2ff;
+    color: #3156c9;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.subject-btn:hover {
+    background: #3156c9;
+    color: white;
+    transform: translateY(-3px);
+}
+
+#quizArea {
+    display: none;
+}
+
+.progress {
+    height: 10px;
+    background: #e5e9f2;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0;
+    background: #3156c9;
+    transition: .3s;
+}
+
+.question {
+    font-size: 21px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 14px;
+    margin: 10px 0;
+    border: 2px solid #e3e8f3;
+    border-radius: 10px;
+    background: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.option:hover:not(:disabled) {
+    border-color: #3156c9;
+    background: #f1f4ff;
+}
+
+.option.correct {
+    background: #d9f8e3;
+    border-color: #27a653;
+}
+
+.option.wrong {
+    background: #ffe0e0;
+    border-color: #e34b4b;
+}
+
+.option:disabled {
+    cursor: default;
+}
+
+.feedback {
+    padding: 13px;
+    border-radius: 10px;
+    margin-top: 15px;
+    display: none;
+}
+
+.next-btn, .restart-btn, .back-btn {
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    background: #3156c9;
+    color: white;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 15px;
+}
+
+.next-btn:hover, .restart-btn:hover, .back-btn:hover {
+    background: #203e9b;
+}
+
+.result-box {
+    text-align: center;
+    padding: 25px;
+}
+
+.score {
+    font-size: 45px;
+    color: #3156c9;
+    font-weight: bold;
+}
+
+@media(max-width:600px) {
+    .subject-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .question {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+
+<header class="quiz-header">
+    <h1>🧠 Science Knowledge Quiz</h1>
+    <p>Test your knowledge and discover how much you have learned!</p>
+</header>
+
+<div class="quiz-card" id="subjectArea">
+
+    <h2 style="text-align:center">Choose Your Subject</h2>
+
+    <div class="subject-buttons">
+        <button class="subject-btn" onclick="startQuiz('physics')">
+            ⚡ Physics
+        </button>
+
+        <button class="subject-btn" onclick="startQuiz('chemistry')">
+            🧪 Chemistry
+        </button>
+
+        <button class="subject-btn" onclick="startQuiz('biology')">
+            🌱 Biology
+        </button>
+    </div>
+
+</div>
+
+<div class="quiz-card" id="quizArea">
+
+    <h2 id="subjectTitle"></h2>
+
+    <p id="questionNumber"></p>
+
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="question" id="question"></div>
+
+    <div id="options"></div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()" style="display:none">
+        Next Question →
+    </button>
+
+</div>
+
+<div class="quiz-card result-box" id="resultArea" style="display:none">
+
+    <h2>🎉 Quiz Completed!</h2>
+
+    <p>Your Final Score</p>
+
+    <div class="score" id="score"></div>
+
+    <h3 id="message"></h3>
+
+    <p id="scoreDetails"></p>
+
+    <button class="restart-btn" onclick="restartQuiz()">
+        Try Again
+    </button>
+
+    <button class="back-btn" onclick="backToSubjects()">
+        Choose Another Subject
+    </button>
+
+</div>
+
+</div>
+
+<script>
+
+const quizData = {
+
+physics: [
+{
+q: "What is the SI unit of electric current?",
+options: ["Volt", "Ampere", "Ohm", "Watt"],
+answer: 1
+},
+{
+q: "Which law explains the relationship between voltage, current and resistance?",
+options: ["Newton's Law", "Ohm's Law", "Hooke's Law", "Faraday's Law"],
+answer: 1
+},
+{
+q: "What is the formula for the time period of a simple pendulum?",
+options: ["T = 2π√(L/g)", "T = L/g", "T = 2πL", "T = √(g/L)"],
+answer: 0
+},
+{
+q: "According to the law of reflection, the angle of incidence is:",
+options: ["Greater than reflection", "Less than reflection", "Equal to reflection", "Always zero"],
+answer: 2
+},
+{
+q: "What is the SI unit of resistance?",
+options: ["Ampere", "Volt", "Ohm", "Joule"],
+answer: 2
+}
+],
+
+chemistry: [
+{
+q: "What is the pH value of pure water at room temperature?",
+options: ["2", "5", "7", "14"],
+answer: 2
+},
+{
+q: "Which colour does blue litmus turn in an acidic solution?",
+options: ["Red", "Green", "Blue", "Yellow"],
+answer: 0
+},
+{
+q: "Which method is used to separate sand from water?",
+options: ["Evaporation", "Filtration", "Magnetic separation", "Distillation"],
+answer: 1
+},
+{
+q: "Which gas is commonly released when vinegar reacts with baking soda?",
+options: ["Oxygen", "Hydrogen", "Carbon dioxide", "Nitrogen"],
+answer: 2
+},
+{
+q: "What is the chemical formula of water?",
+options: ["CO2", "H2O", "O2", "NaCl"],
+answer: 1
+}
+],
+
+biology: [
+{
+q: "Which organelle is known as the powerhouse of the cell?",
+options: ["Nucleus", "Mitochondria", "Ribosome", "Golgi apparatus"],
+answer: 1
+},
+{
+q: "Which organelle is responsible for photosynthesis?",
+options: ["Chloroplast", "Lysosome", "Nucleus", "Mitochondria"],
+answer: 0
+},
+{
+q: "Which structure provides support to a plant cell?",
+options: ["Cell membrane", "Nucleus", "Cell wall", "Ribosome"],
+answer: 2
+},
+{
+q: "Where does most nutrient absorption occur in humans?",
+options: ["Stomach", "Small intestine", "Large intestine", "Oesophagus"],
+answer: 1
+},
+{
+q: "Which pigment helps plants absorb light energy?",
+options: ["Haemoglobin", "Melanin", "Chlorophyll", "Keratin"],
+answer: 2
+}
+]
+
+};
+
+let currentSubject = "";
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+function startQuiz(subject) {
+
+    currentSubject = subject;
+    currentQuestion = 0;
+    score = 0;
+
+    document.getElementById("subjectArea").style.display = "none";
+    document.getElementById("resultArea").style.display = "none";
+    document.getElementById("quizArea").style.display = "block";
+
+    document.getElementById("subjectTitle").textContent =
+        subject.charAt(0).toUpperCase() + subject.slice(1) + " Quiz";
+
+    showQuestion();
+}
+
+function showQuestion() {
+
+    answered = false;
+
+    const questions = quizData[currentSubject];
+    const data = questions[currentQuestion];
+
+    document.getElementById("questionNumber").textContent =
+        `Question ${currentQuestion + 1} of ${questions.length}`;
+
+    document.getElementById("progressBar").style.width =
+        ((currentQuestion + 1) / questions.length * 100) + "%";
+
+    document.getElementById("question").textContent = data.q;
+
+    document.getElementById("feedback").style.display = "none";
+    document.getElementById("nextBtn").style.display = "none";
+
+    const optionsArea = document.getElementById("options");
+    optionsArea.innerHTML = "";
+
+    data.options.forEach((option, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "option";
+        button.textContent = option;
+
+        button.onclick = () => checkAnswer(index, button);
+
+        optionsArea.appendChild(button);
+
+    });
+
+}
+
+function checkAnswer(selected, selectedButton) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const data = quizData[currentSubject][currentQuestion];
+    const buttons = document.querySelectorAll(".option");
+    const feedback = document.getElementById("feedback");
+
+    buttons.forEach(button => button.disabled = true);
+
+    if (selected === data.answer) {
+
+        score++;
+
+        selectedButton.classList.add("correct");
+
+        feedback.textContent = "✅ Correct answer! Well done!";
+
+        feedback.style.background = "#d9f8e3";
+        feedback.style.color = "#176c35";
+
+    } else {
+
+        selectedButton.classList.add("wrong");
+        buttons[data.answer].classList.add("correct");
+
+        feedback.textContent =
+            "❌ Incorrect! Correct answer: " + data.options[data.answer];
+
+        feedback.style.background = "#ffe0e0";
+        feedback.style.color = "#a52b2b";
+
+    }
+
+    feedback.style.display = "block";
+    document.getElementById("nextBtn").style.display = "inline-block";
+
+    document.getElementById("nextBtn").textContent =
+        currentQuestion === quizData[currentSubject].length - 1
+        ? "View Result"
+        : "Next Question →";
+
+}
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+    if (currentQuestion < quizData[currentSubject].length) {
+        showQuestion();
+    } else {
+        showResult();
+    }
+
+}
+
+function showResult() {
+
+    document.getElementById("quizArea").style.display = "none";
+    document.getElementById("resultArea").style.display = "block";
+
+    const total = quizData[currentSubject].length;
+    const percentage = Math.round((score / total) * 100);
+
+    document.getElementById("score").textContent =
+        score + " / " + total;
+
+    document.getElementById("scoreDetails").textContent =
+        "You scored " + percentage + "%.";
+
+    let message;
+
+    if (percentage === 100) {
+        message = "🏆 Excellent! Perfect Score!";
+    } else if (percentage >= 60) {
+        message = "👏 Great job! Keep learning!";
+    } else {
+        message = "💪 Good effort! Try again to improve!";
+    }
+
+    document.getElementById("message").textContent = message;
+
+}
+
+function restartQuiz() {
+    startQuiz(currentSubject);
+}
+
+function backToSubjects() {
+
+    document.getElementById("resultArea").style.display = "none";
+    document.getElementById("quizArea").style.display = "none";
+    document.getElementById("subjectArea").style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>
